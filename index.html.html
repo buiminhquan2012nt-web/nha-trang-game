@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hành Trình Khám Phá Nha Trang</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            display: ['"Quicksand"', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+            },
+            sand: {
+              50: '#fffdf7',
+              100: '#fef3c7',
+              200: '#fde68a',
+              400: '#fbbf24',
+              500: '#f59e0b',
+            },
+            coral: {
+              400: '#fb7185',
+              500: '#f43f5e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #fffdf7 100%);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Animated ocean waves */
+    @keyframes waveDrift {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(-18px) translateY(3px); }
+    }
+    .wave-anim-1 { animation: waveDrift 7s ease-in-out infinite; }
+    .wave-anim-2 { animation: waveDrift 5s ease-in-out infinite reverse; }
+
+    /* Boat bobbing */
+    @keyframes boatBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .boat-bob { animation: boatBob 4s ease-in-out infinite; transform-origin: center; }
+
+    /* Cable car moving */
+    @keyframes cableCarMove {
+      0% { transform: translate(0px, 0px); }
+      50% { transform: translate(65px, 28px); }
+      100% { transform: translate(0px, 0px); }
+    }
+    .cable-car { animation: cableCarMove 10s ease-in-out infinite; }
+
+    /* Unvisited landmark pulse */
+    @keyframes markerPulse {
+      0% { transform: scale(1); opacity: 0.9; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: markerPulse 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* Landmark hover & active */
+    .landmark-node {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .landmark-node:hover {
+      transform: scale(1.16) translateY(-4px);
+    }
+
+    /* Cloud drift */
+    @keyframes cloudMove {
+      0% { transform: translateX(-10px); }
+      50% { transform: translateX(22px); }
+      100% { transform: translateX(-10px); }
+    }
+    .cloud-anim { animation: cloudMove 14s ease-in-out infinite; }
+
+    /* Glassmorphism panels */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 30px -8px rgba(2, 132, 199, 0.18);
+    }
+
+    /* 3D playful button */
+    .btn-tropical {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 #0369a1;
+    }
+    .btn-tropical:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #0369a1;
+    }
+
+    .btn-sun {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 #d97706;
+    }
+    .btn-sun:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #d97706;
+    }
+
+    /* Passport stamp styling */
+    .stamp-circle {
+      border: 3px dashed;
+      transform: rotate(-8deg);
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Modal pop-in */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Sea creature swim in mini-game */
+    @keyframes swimBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+    .fish-swim {
+      animation: swimBounce 2.2s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e0f2fe; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 99px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+  <!-- Confetti Canvas (for 7/7 celebration) -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+  <!-- TOP STATUS BAR -->
+  <header class="sticky top-0 z-30 px-3 pt-3 pb-1 md:px-6">
+    <div class="max-w-6xl mx-auto glass-panel rounded-3xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center text-white shadow-md">
+          <i class="fa-solid fa-umbrella-beach text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base sm:text-lg leading-tight text-ocean-800">
+            Khám Phá Nha Trang
+          </h1>
+          <p class="text-[11px] font-medium text-sky-600 hidden sm:block">Hành trình biển đảo & di sản Khánh Hòa</p>
+        </div>
+      </div>
+
+      <!-- Player Stats -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <!-- Progress -->
+        <div class="flex items-center gap-1.5 bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-2xl" title="Địa điểm đã khám phá">
+          <i class="fa-solid fa-map-location-dot text-sky-500"></i>
+          <span class="font-bold text-sm text-sky-900"><span id="stat-progress">0</span>/7</span>
+        </div>
+
+        <!-- XP -->
+        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-2xl" title="Điểm kinh nghiệm">
+          <i class="fa-solid fa-star text-amber-500"></i>
+          <span class="font-bold text-sm text-amber-900" id="stat-xp">0 XP</span>
+        </div>
+
+        <!-- Energy -->
+        <div class="hidden md:flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-2xl" title="Năng lượng du lịch">
+          <i class="fa-solid fa-bolt text-emerald-500"></i>
+          <span class="font-bold text-sm text-emerald-900" id="stat-energy">100%</span>
+        </div>
+
+        <!-- Stamps Button (Opens Passport) -->
+        <button onclick="openPassport()" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-2xl btn-sun">
+          <i class="fa-solid fa-passport"></i>
+          <span>Sổ Tay</span>
+          <span class="bg-white/25 px-1.5 py-0.5 rounded-lg text-[11px]" id="stat-stamps">0</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="btn-sound" onclick="toggleSound()" class="w-9 h-9 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center transition" title="Bật/Tắt âm thanh">
+          <i class="fa-solid fa-volume-high" id="icon-sound"></i>
+        </button>
+
+        <!-- Reset Button -->
+        <button onclick="confirmReset()" class="w-9 h-9 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-500 flex items-center justify-center transition" title="Chơi lại từ đầu">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 py-3 md:px-6 flex flex-col gap-4">
+    
+    <!-- Quick Guide Banner -->
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-white/75 border border-sky-100 rounded-2xl px-4 py-2.5 shadow-sm">
+      <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 text-amber-600 font-bold shrink-0">
+          <i class="fa-solid fa-compass text-xs"></i>
+        </span>
+        <span id="guide-text">Chạm vào các <strong>địa điểm đang nhấp nháy</strong> trên bản đồ để khám phá và thu thập đủ <strong>7 con dấu du lịch</strong> nhé!</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] font-semibold shrink-0">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span> Chưa khám phá</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Đã hoàn thành</span>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE MAP CONTAINER -->
+    <div class="relative w-full rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-b from-sky-300 via-cyan-200 to-sky-400">
+      
+      <!-- Decorative Sun Overlay -->
+      <div class="absolute top-4 right-5 pointer-events-none hidden sm:block">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-200 via-amber-300 to-orange-400 shadow-[0_0_40px_rgba(251,191,36,0.75)] flex items-center justify-center">
+          <i class="fa-solid fa-sun text-yellow-50/70 text-2xl animate-spin" style="animation-duration: 24s;"></i>
+        </div>
+      </div>
+
+      <!-- SVG Artistic Map of Nha Trang -->
+      <svg id="nhatrang-map" viewBox="0 0 1000 580" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="seaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="50%" stop-color="#0ea5e9"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+          <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#86efac"/>
+            <stop offset="45%" stop-color="#4ade80"/>
+            <stop offset="100%" stop-color="#22c55e"/>
+          </linearGradient>
+          <linearGradient id="sandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#fef3c7"/>
+            <stop offset="100%" stop-color="#fde68a"/>
+          </linearGradient>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0369a1" flood-opacity="0.35"/>
+          </filter>
+        </defs>
+
+        <!-- Ocean Background -->
+        <rect width="1000" height="580" fill="url(#seaGrad)" />
+
+        <!-- Animated Ocean Waves / Ripples -->
+        <g class="wave-anim-1" opacity="0.28" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round">
+          <path d="M560 90 Q 590 78, 620 90 T 680 90" />
+          <path d="M680 180 Q 710 168, 740 180 T 800 180" />
+          <path d="M510 340 Q 540 328, 570 340 T 630 340" />
+          <path d="M720 480 Q 750 468, 780 480 T 840 480" />
+        </g>
+        <g class="wave-anim-2" opacity="0.22" stroke="#bae6fd" stroke-width="3" fill="none" stroke-linecap="round">
+          <path d="M590 250 Q 620 238, 650 250 T 710 250" />
+          <path d="M470 460 Q 500 448, 530 460 T 590 460" />
+          <path d="M840 130 Q 870 118, 900 130 T 960 130" />
+        </g>
+
+        <!-- Floating Clouds -->
+        <g class="cloud-anim" opacity="0.85" fill="#ffffff">
+          <path d="M660 65 a18 18 0 0 1 32 -8 a22 22 0 0 1 40 8 a16 16 0 0 1 18 22 h-92 a14 14 0 0 1 2 -22 z"/>
+          <path d="M80 65 a14 14 0 0 1 24 -6 a18 18 0 0 1 32 6 a12 12 0 0 1 14 18 h-72 a12 12 0 0 1 2 -18 z"/>
+        </g>
+
+        <!-- Mainland Coastline (Sandy Beach Outer Layer) -->
+        <path d="M0,0 L465,0 C495,60 445,105 470,165 C495,220 420,275 430,350 C440,425 495,485 455,580 L0,580 Z"
+              fill="url(#sandGrad)" stroke="#fcd34d" stroke-width="4" filter="url(#softShadow)" />
+
+        <!-- Mainland Green Landmass -->
+        <path d="M0,0 L435,0 C465,60 415,108 440,168 C465,222 390,278 400,352 C410,425 462,482 422,580 L0,580 Z"
+              fill="url(#landGrad)" />
+
+        <!-- Rolling Hills & Decorative Greenery on Mainland -->
+        <path d="M0,120 Q120,60 220,150 Q140,210 0,210 Z" fill="#16a34a" opacity="0.32" />
+        <path d="M0,360 Q140,300 240,420 Q120,500 0,500 Z" fill="#15803d" opacity="0.25" />
+
+        <!-- Cai River flowing through Nha Trang north-ish -->
+        <path d="M0,180 C120,190 190,155 280,175 C350,190 390,170 465,172"
+              fill="none" stroke="#38bdf8" stroke-width="18" stroke-linecap="round" />
+        <path d="M0,180 C120,190 190,155 280,175 C350,190 390,170 465,172"
+              fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" opacity="0.7" />
+
+        <!-- Tran Phu Coastal Road -->
+        <path d="M415,15 C445,70 398,118 420,175 C445,228 375,280 385,355 C394,428 438,485 405,565"
+              fill="none" stroke="#f1f5f9" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+        <path d="M415,15 C445,70 398,118 420,175 C445,228 375,280 385,355 C394,428 438,485 405,565"
+              fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 8" />
+
+        <!-- Connecting Travel Path (dotted) between Landmarks -->
+        <path d="M350,82 L310,165 L255,260 L340,295 L220,355 L350,475 L730,360"
+              fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="6 7" opacity="0.75" />
+
+        <!-- Decorative Boats on the Bay -->
+        <g class="boat-bob" transform="translate(595, 195)">
+          <path d="M0,18 Q18,28 38,18 L34,12 L4,12 Z" fill="#f97316"/>
+          <path d="M18,12 L18,-10 L32,8 Z" fill="#fffdf7"/>
+          <rect x="16" y="-12" width="3" height="24" fill="#78350f"/>
+        </g>
+        <g class="boat-bob" transform="translate(525, 455) scale(0.85)" style="animation-delay: 1.5s;">
+          <path d="M0,18 Q18,28 38,18 L34,12 L4,12 Z" fill="#e11d48"/>
+          <path d="M18,12 L18,-10 L32,8 Z" fill="#fef3c7"/>
+          <rect x="16" y="-12" width="3" height="24" fill="#78350f"/>
+        </g>
+
+        <!-- HON TRE ISLAND (VinWonders) -->
+        <g filter="url(#softShadow)">
+          <!-- Island Sandy Shore -->
+          <path d="M635,340 C650,275 735,235 820,260 C910,285 955,365 920,425 C885,485 770,490 695,450 C630,415 620,395 635,340 Z"
+                fill="url(#sandGrad)" stroke="#fcd34d" stroke-width="3"/>
+          <!-- Island Green Interior -->
+          <path d="M655,345 C668,292 742,258 815,278 C890,300 928,365 898,415 C868,462 770,468 708,434 C652,404 645,388 655,345 Z"
+                fill="url(#landGrad)" />
+          <!-- Mini Mountain on Island -->
+          <path d="M745,380 L795,295 L845,380 Z" fill="#15803d" opacity="0.45"/>
+          <text x="815" y="425" text-anchor="middle" fill="#14532d" font-weight="700" font-size="13" opacity="0.8">VỊNH NHA TRANG</text>
+        </g>
+
+        <!-- CABLE CAR crossing the sea from Cau Da to Hon Tre -->
+        <line x1="400" y1="455" x2="675" y2="355" stroke="#ffffff" stroke-width="2.5" opacity="0.85"/>
+        <line x1="400" y1="462" x2="675" y2="362" stroke="#cbd5e1" stroke-width="2" opacity="0.7"/>
+        <!-- Cable Car Tower -->
+        <path d="M532,418 L540,390 L548,418" fill="none" stroke="#334155" stroke-width="3"/>
+        <g class="cable-car">
+          <rect x="470" y="388" width="16" height="12" rx="4" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+          <line x1="478" y1="382" x2="478" y2="388" stroke="#334155" stroke-width="2"/>
+        </g>
+
+        <!-- Little Island Label -->
+        <text x="580" y="140" fill="#ffffff" font-family="Quicksand" font-weight="700" font-size="22" opacity="0.32" letter-spacing="3">BIỂN ĐÔNG</text>
+        <text x="160" y="485" fill="#14532d" font-family="Quicksand" font-weight="700" font-size="18" opacity="0.45">TP. NHA TRANG</text>
+
+        <!-- INTERACTIVE LANDMARK PINS (Injected dynamically by JS for crisp state updates) -->
+        <g id="landmarks-layer"></g>
+      </svg>
+    </div>
+
+    <!-- Bottom Quick Location Strip (Mobile-friendly tap navigation) -->
+    <div class="glass-panel rounded-3xl p-3">
+      <div class="flex items-center justify-between mb-2 px-1">
+        <h2 class="font-display font-bold text-sm text-ocean-800 flex items-center gap-1.5">
+          <i class="fa-solid fa-route text-sky-500"></i> Danh sách 7 Điểm Đến Nổi Bật
+        </h2>
+        <span class="text-[11px] font-semibold text-slate-500" id="completed-badge-text">Bắt đầu hành trình nào!</span>
+      </div>
+      <div id="locations-strip" class="flex gap-2 overflow-x-auto pb-1.5">
+        <!-- Buttons injected by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- EXPLORATION & MINI-GAME MODAL -->
+  <div id="landmark-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-xl bg-white rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] border-4 border-sky-100">
+      
+      <!-- Modal Header -->
+      <div id="modal-header" class="p-4 sm:p-5 text-white flex items-center justify-between relative overflow-hidden">
+        <div class="flex items-center gap-3 z-10">
+          <div id="modal-icon-box" class="w-12 h-12 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner"></div>
+          <div>
+            <span id="modal-tag" class="inline-block text-[10px] font-bold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-full mb-1"></span>
+            <h2 id="modal-title" class="font-display font-bold text-lg sm:text-xl leading-tight"></h2>
+          </div>
+        </div>
+        <button onclick="closeModal()" class="z-10 w-9 h-9 rounded-full bg-white/25 hover:bg-white/40 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 flex flex-col gap-4">
+        
+        <!-- Fun Fact / Info Card -->
+        <div class="bg-sky-50 border border-sky-100 rounded-2xl p-3.5 text-sm text-slate-700 leading-relaxed">
+          <p id="modal-desc"></p>
+          <div class="mt-2 pt-2 border-t border-sky-200/70 flex items-start gap-2 text-xs text-sky-800 font-medium">
+            <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
+            <span id="modal-fact"></span>
+          </div>
+        </div>
+
+        <!-- Mini-game / Challenge Container -->
+        <div id="challenge-container" class="flex flex-col gap-3">
+          <!-- Dynamically injected based on location -->
+        </div>
+
+        <!-- Feedback Message -->
+        <div id="modal-feedback" class="hidden rounded-2xl p-3 text-sm font-semibold text-center"></div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div id="modal-footer" class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+          <i class="fa-solid fa-award text-amber-500"></i> Phần thưởng: <strong class="text-amber-600">+150 XP & 1 Con dấu</strong>
+        </span>
+        <button onclick="closeModal()" class="text-xs font-bold text-slate-500 hover:text-slate-700 px-3 py-1.5 rounded-xl hover:bg-slate-200 transition">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSPORT / TRAVEL JOURNAL MODAL -->
+  <div id="passport-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-3xl bg-[#fffdf7] rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border-4 border-amber-200">
+      
+      <!-- Passport Header -->
+      <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-4 sm:p-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl">
+            <i class="fa-solid fa-passport"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-lg sm:text-xl">Sổ Tay Du Lịch Nha Trang</h2>
+            <p class="text-xs text-amber-50">Bộ sưu tập con dấu & thẻ kỷ niệm Khánh Hòa</p>
+          </div>
+        </div>
+        <button onclick="closePassport()" class="w-9 h-9 rounded-full bg-white/25 hover:bg-white/40 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Passport Body -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1">
+        <div id="passport-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+          <!-- Cards generated by JS -->
+        </div>
+      </div>
+
+      <!-- Passport Footer -->
+      <div class="px-5 py-3 bg-amber-50 border-t border-amber-100 flex items-center justify-between">
+        <span class="text-xs sm:text-sm font-bold text-amber-800" id="passport-summary">Đã thu thập 0/7 con dấu</span>
+        <button onclick="closePassport()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">
+          Tiếp tục khám phá
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VICTORY CELEBRATION MODAL -->
+  <div id="victory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-md bg-white rounded-[2rem] shadow-2xl p-6 text-center border-4 border-amber-300">
+      <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center text-4xl text-white shadow-lg mb-4 animate-bounce">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+      <h2 class="font-display font-bold text-2xl text-ocean-800 mb-2">Chúc Mừng Nhà Thám Hiểm!</h2>
+      <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+        Bạn đã thu thập đủ <strong>7/7 con dấu du lịch</strong> và hoàn thành trọn vẹn hành trình khám phá thành phố biển Nha Trang xinh đẹp!
+      </p>
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 mb-5 flex justify-around">
+        <div>
+          <div class="text-xs text-slate-500 font-semibold">Tổng XP</div>
+          <div class="text-lg font-extrabold text-amber-600" id="victory-xp">1050</div>
+        </div>
+        <div class="w-px bg-amber-200"></div>
+        <div>
+          <div class="text-xs text-slate-500 font-semibold">Danh hiệu</div>
+          <div class="text-sm font-extrabold text-sky-700 mt-0.5">Đại Sứ Biển Đảo</div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="document.getElementById('victory-modal').classList.add('hidden'); openPassport();" class="flex-1 bg-sky-500 hover:bg-sky-600 text-white font-bold py-2.5 rounded-2xl btn-tropical text-sm">
+          Xem Sổ Tay
+        </button>
+        <button onclick="resetGame()" class="flex-1 bg-amber-400 hover:bg-amber-500 text-white font-bold py-2.5 rounded-2xl btn-sun text-sm">
+          Chơi Lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME CONFIRM RESET MODAL (No native confirm/alert) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-sm bg-white rounded-3xl p-5 text-center shadow-2xl border-2 border-slate-100">
+      <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-500 flex items-center justify-center text-2xl mb-3">
+        <i class="fa-solid fa-rotate-right"></i>
+      </div>
+      <h3 class="font-display font-bold text-lg text-slate-800 mb-1">Bắt đầu lại hành trình?</h3>
+      <p class="text-xs text-slate-500 mb-4">Tiến trình, điểm XP và các con dấu hiện tại sẽ được làm mới để bạn khám phá lại từ đầu.</p>
+      <div class="flex gap-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">Hủy</button>
+        <button onclick="resetGame()" class="flex-1 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition">Chơi lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    /* =========================================
+       1. WEB AUDIO API (GENTLE SOUND EFFECTS)
+       ========================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.14, gainVal = 0.12) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playClickSound() { playTone(520, 'sine', 0.08, 0.08); }
+    function playWrongSound() {
+      playTone(240, 'triangle', 0.15, 0.1);
+      setTimeout(() => playTone(190, 'triangle', 0.2, 0.1), 120);
+    }
+    function playSuccessSound() {
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
+      notes.forEach((n, i) => setTimeout(() => playTone(n, 'sine', 0.25, 0.1), i * 85));
+    }
+    function playVictoryFanfare() {
+      const notes = [523.25, 659.25, 783.99, 659.25, 1046.50];
+      const times = [0, 120, 240, 380, 520];
+      notes.forEach((n, i) => setTimeout(() => playTone(n, 'triangle', 0.35, 0.12), times[i]));
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('icon-sound');
+      icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-400';
+      if (soundEnabled) playClickSound();
+    }
+
+    /* =========================================
+       2. LANDMARKS DATA (7 NHA TRANG HIGHLIGHTS)
+       ========================================= */
+    const LANDMARKS = [
+      {
+        id: 'beach',
+        name: 'Bãi Biển & Tháp Trầm Hương',
+        shortName: 'Bãi Biển',
+        tag: 'Trung Tâm Thành Phố',
+        emoji: '🏖️',
+        icon: 'fa-umbrella-beach',
+        color: '#0ea5e9',
+        grad: 'from-sky-500 to-cyan-500',
+        stampTitle: 'TRÁI TIM NHA TRANG',
+        x: 340, y: 295,
+        desc: 'Bãi biển Nha Trang hình lưỡi liềm dài gần 7km nổi tiếng với làn nước trong xanh. Điểm nhấn chính giữa Quảng trường 2/4 là Tháp Trầm Hương hình búp hoa sen rực rỡ hướng ra biển lớn.',
+        fact: 'Tháp Trầm Hương được lấy cảm hứng từ hình ảnh trầm hương – "linh khí" quý giá của vùng đất Khánh Hòa.',
+        type: 'catch_specialties'
+      },
+      {
+        id: 'ponagar',
+        name: 'Tháp Bà Ponagar',
+        shortName: 'Tháp Bà',
+        tag: 'Di Tích Chăm Pa Cổ',
+        emoji: '🛕',
+        icon: 'fa-gopuram',
+        color: '#ea580c',
+        grad: 'from-orange-500 to-amber-600',
+        stampTitle: 'DI SẢN CHĂM PA',
+        x: 310, y: 165,
+        desc: 'Quần thể kiến trúc Chăm Pa cổ kính tọa lạc trên đồi Cù Lao bên bờ sông Cái, được xây dựng từ thế kỷ thứ 8 đến thế kỷ 13 để thờ nữ thần Ponagar (Mẹ Xứ Sở).',
+        fact: 'Các viên gạch đỏ của tháp xếp khít nhau đến mức gần như không thấy mạch vữa suốt hơn 1000 năm qua!',
+        type: 'quiz',
+        question: 'Tháp Bà Ponagar được người Chăm xây dựng để thờ vị nữ thần nào?',
+        options: [
+          'Nữ thần Thiên Y A Na (Mẹ Xứ Sở)',
+          'Nữ thần Mặt Trăng',
+          'Nữ thần Biển Cả',
+          'Công chúa Huyền Trân'
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 'honchong',
+        name: 'Danh Thắng Hòn Chồng',
+        shortName: 'Hòn Chồng',
+        tag: 'Bãi Đá Kỳ Thú',
+        emoji: '🪨',
+        icon: 'fa-mountain',
+        color: '#0d9488',
+        grad: 'from-teal-500 to-emerald-600',
+        stampTitle: 'DẤU ẤN HÒN CHỒNG',
+        x: 350, y: 82,
+        desc: 'Một quần thể những khối đá lớn chồng lên nhau một cách tự nhiên ngay sát bờ biển, gắn liền với truyền thuyết về dấu bàn tay khổng lồ in hằn trên vách đá hướng ra vịnh.',
+        fact: 'Đây là một trong những nơi ngắm bình minh và toàn cảnh vịnh Nha Trang đẹp bậc nhất.',
+        type: 'stack_stones'
+      },
+      {
+        id: 'oceanography',
+        name: 'Viện Hải Dương Học',
+        shortName: 'Hải Dương Học',
+        tag: 'Thế Giới Biển Cả',
+        emoji: '🐠',
+        icon: 'fa-fish-fins',
+        color: '#2563eb',
+        grad: 'from-blue-500 to-indigo-600',
+        stampTitle: 'NHÀ HẢI DƯƠNG HỌC',
+        x: 350, y: 475,
+        desc: 'Được thành lập từ năm 1922, đây là viện nghiên cứu biển lâu đời nhất Đông Nam Á, lưu giữ hơn 20.000 mẫu vật sinh vật biển và đường hầm thủy cung kỳ ảo.',
+        fact: 'Nơi đây trưng bày bộ xương cá voi lưng gù khổng lồ dài tới gần 18 mét!',
+        type: 'find_ocean'
+      },
+      {
+        id: 'cathedral',
+        name: 'Nhà Thờ Đá (Nhà Thờ Núi)',
+        shortName: 'Nhà Thờ Đá',
+        tag: 'Kiến Trúc Gothic',
+        emoji: '⛪',
+        icon: 'fa-church',
+        color: '#6366f1',
+        grad: 'from-indigo-500 to-purple-600',
+        stampTitle: 'KIẾN TRÚC GOTHIC',
+        x: 220, y: 355,
+        desc: 'Tọa lạc trên đỉnh đồi Hoàng Lân giữa trung tâm thành phố, Nhà thờ Đá được xây dựng hoàn toàn bằng đá lập thể theo phong cách kiến trúc Gothic châu Âu cổ điển.',
+        fact: 'Điểm cao nhất của tháp chuông là 38m, nơi có những ô cửa kính màu lộng lẫy khi nắng chiếu qua.',
+        type: 'quiz',
+        question: 'Nhà thờ Đá Nha Trang nổi bật với phong cách kiến trúc nào?',
+        options: [
+          'Kiến trúc Chăm Pa',
+          'Kiến trúc Gothic cổ điển',
+          'Kiến trúc Phục Hưng Ý',
+          'Kiến trúc Hiện đại'
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 'chodam',
+        name: 'Chợ Đầm Nha Trang',
+        shortName: 'Chợ Đầm',
+        tag: 'Thiên Đường Ẩm Thực',
+        emoji: '🍜',
+        icon: 'fa-utensils',
+        color: '#e11d48',
+        grad: 'from-rose-500 to-pink-600',
+        stampTitle: 'ẨM THỰC XỨ TRẦM',
+        x: 255, y: 260,
+        desc: 'Biểu tượng thương mại có hình dáng đóa hoa sen độc đáo giữa lòng phố biển. Chợ Đầm hội tụ đầy đủ đặc sản Nha Trang từ yến sào, mực rim me đến bún chả cá thơm lừng.',
+        fact: 'Tới Nha Trang nhớ thưởng thức nem nướng Ninh Hòa, bánh căn hải sản và gỏi cá mai nhé!',
+        type: 'food_match'
+      },
+      {
+        id: 'hontre',
+        name: 'Đảo Hòn Tre (VinWonders)',
+        shortName: 'Đảo Hòn Tre',
+        tag: 'Cáp Treo Vượt Biển',
+        emoji: '🎡',
+        icon: 'fa-cable-car',
+        color: '#7c3aed',
+        grad: 'from-violet-500 to-fuchsia-600',
+        stampTitle: 'VỊNH THIÊN ĐƯỜNG',
+        x: 745, y: 350,
+        desc: 'Hòn đảo lớn nhất trong vịnh Nha Trang, nổi tiếng với tuyến cáp treo vượt biển tuyệt đẹp và công viên giải trí VinWonders với bánh xe bầu trời khổng lồ.',
+        fact: 'Đứng trên cáp treo vượt biển, bạn có thể chiêm ngưỡng trọn vẹn làn nước ngọc bích bên dưới!',
+        type: 'cable_reflex'
+      }
+    ];
+
+    /* =========================================
+       3. GAME STATE MANAGEMENT
+       ========================================= */
+    const STORAGE_KEY = 'nha_trang_explorer_save_v1';
+    let gameState = {
+      completed: [], // array of landmark ids
+      xp: 0,
+      energy: 100
+    };
+    let currentLandmark = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) gameState = JSON.parse(saved);
+      } catch (e) {}
+      updateHUD();
+      renderMapLandmarks();
+      renderLocationsStrip();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      } catch (e) {}
+    }
+
+    function updateHUD() {
+      const doneCount = gameState.completed.length;
+      document.getElementById('stat-progress').textContent = doneCount;
+      document.getElementById('stat-xp').textContent = `${gameState.xp} XP`;
+      document.getElementById('stat-stamps').textContent = doneCount;
+      document.getElementById('stat-energy').textContent = `${gameState.energy}%`;
+
+      const guideText = document.getElementById('guide-text');
+      const badgeText = document.getElementById('completed-badge-text');
+      if (doneCount === 0) {
+        badgeText.textContent = 'Bắt đầu hành trình nào!';
+      } else if (doneCount < 7) {
+        badgeText.textContent = `Còn ${7 - doneCount} địa điểm nữa!`;
+        guideText.innerHTML = `Tuyệt vời! Bạn đã khám phá <strong>${doneCount}/7</strong> địa điểm. Tiếp tục chạm vào bản đồ để săn thêm con dấu nhé!`;
+      } else {
+        badgeText.textContent = 'Hoàn thành 100% 🎉';
+        guideText.innerHTML = `Chúc mừng! Bạn đã hoàn thành trọn vẹn <strong>Hành Trình Khám Phá Nha Trang</strong>!`;
+      }
+    }
+
+    /* =========================================
+       4. RENDER MAP PINS & BOTTOM STRIP
+       ========================================= */
+    function renderMapLandmarks() {
+      const layer = document.getElementById('landmarks-layer');
+      layer.innerHTML = '';
+
+      LANDMARKS.forEach(loc => {
+        const isDone = gameState.completed.includes(loc.id);
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'landmark-node');
+        g.setAttribute('transform', `translate(${loc.x}, ${loc.y})`);
+        g.addEventListener('click', () => openLandmark(loc.id));
+
+        // Unvisited pulse ring
+        if (!isDone) {
+          const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          pulse.setAttribute('r', '26');
+          pulse.setAttribute('fill', '#fbbf24');
+          pulse.setAttribute('class', 'pulse-ring');
+          g.appendChild(pulse);
+        }
+
+        // Main Pin Circle
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('r', '23');
+        circle.setAttribute('fill', isDone ? '#10b981' : '#ffffff');
+        circle.setAttribute('stroke', isDone ? '#059669' : loc.color);
+        circle.setAttribute('stroke-width', '4');
+        circle.setAttribute('filter', 'url(#softShadow)');
+        g.appendChild(circle);
+
+        // Emoji inside pin
+        const textIcon = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        textIcon.setAttribute('text-anchor', 'middle');
+        textIcon.setAttribute('dominant-baseline', 'central');
+        textIcon.setAttribute('font-size', '20');
+        textIcon.textContent = loc.emoji;
+        g.appendChild(textIcon);
+
+        // Checkmark badge if completed
+        if (isDone) {
+          const badge = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          badge.setAttribute('cx', '18');
+          badge.setAttribute('cy', '-18');
+          badge.setAttribute('r', '9');
+          badge.setAttribute('fill', '#ffffff');
+          badge.setAttribute('stroke', '#10b981');
+          badge.setAttribute('stroke-width', '2.5');
+          g.appendChild(badge);
+
+          const check = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          check.setAttribute('x', '18');
+          check.setAttribute('y', '-17');
+          check.setAttribute('text-anchor', 'middle');
+          check.setAttribute('dominant-baseline', 'central');
+          check.setAttribute('font-size', '10');
+          check.setAttribute('fill', '#059669');
+          check.setAttribute('font-weight', 'bold');
+          check.textContent = '✓';
+          g.appendChild(check);
+        }
+
+        // Label Pill below pin
+        const pillWidth = Math.max(76, loc.shortName.length * 8.5 + 18);
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', -pillWidth / 2);
+        rect.setAttribute('y', 27);
+        rect.setAttribute('width', pillWidth);
+        rect.setAttribute('height', 21);
+        rect.setAttribute('rx', 10);
+        rect.setAttribute('fill', isDone ? '#065f46' : '#0f172a');
+        rect.setAttribute('opacity', '0.88');
+        g.appendChild(rect);
+
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('y', 38);
+        label.setAttribute('text-anchor', 'middle');
+        label.setAttribute('dominant-baseline', 'central');
+        label.setAttribute('fill', '#ffffff');
+        label.setAttribute('font-size', '11');
+        label.setAttribute('font-weight', '700');
+        label.textContent = loc.shortName;
+        g.appendChild(label);
+
+        layer.appendChild(g);
+      });
+    }
+
+    function renderLocationsStrip() {
+      const strip = document.getElementById('locations-strip');
+      strip.innerHTML = LANDMARKS.map(loc => {
+        const isDone = gameState.completed.includes(loc.id);
+        return `
+          <button onclick="openLandmark('${loc.id}')"
+            class="shrink-0 flex items-center gap-2 px-3 py-2 rounded-2xl border-2 text-xs font-bold transition
+            ${isDone
+              ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100'
+              : 'bg-white border-sky-200 text-sky-900 hover:border-amber-400 hover:bg-amber-50'}">
+            <span class="text-base">${loc.emoji}</span>
+            <span>${loc.shortName}</span>
+            ${isDone ? '<i class="fa-solid fa-circle-check text-emerald-500"></i>' : '<span class="w-2 h-2 rounded-full bg-amber-400"></span>'}
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* =========================================
+       5. MODAL & MINI-GAMES ENGINE
+       ========================================= */
+    function openLandmark(id) {
+      playClickSound();
+      const loc = LANDMARKS.find(l => l.id === id);
+      if (!loc) return;
+      currentLandmark = loc;
+
+      // Setup header
+      const header = document.getElementById('modal-header');
+      header.className = `p-4 sm:p-5 text-white flex items-center justify-between relative overflow-hidden bg-gradient-to-r ${loc.grad}`;
+      document.getElementById('modal-icon-box').textContent = loc.emoji;
+      document.getElementById('modal-tag').textContent = loc.tag;
+      document.getElementById('modal-title').textContent = loc.name;
+      document.getElementById('modal-desc').textContent = loc.desc;
+      document.getElementById('modal-fact').textContent = loc.fact;
+
+      const feedback = document.getElementById('modal-feedback');
+      feedback.className = 'hidden';
+
+      const container = document.getElementById('challenge-container');
+      const isDone = gameState.completed.includes(loc.id);
+
+      if (isDone) {
+        container.innerHTML = `
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
+            <div class="inline-block stamp-circle text-emerald-600 border-emerald-500 px-4 py-2 rounded-xl font-bold text-sm mb-2">
+              ✓ ${loc.stampTitle}
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-800 font-semibold">Bạn đã hoàn thành thử thách và thu thập con dấu tại đây!</p>
+            <button onclick="replayChallenge('${loc.id}')" class="mt-3 text-xs font-bold text-emerald-700 underline hover:text-emerald-900">
+              Chơi lại mini-game cho vui
+            </button>
+          </div>
+        `;
+      } else {
+        buildChallenge(loc, container);
+      }
+
+      const modal = document.getElementById('landmark-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function replayChallenge(id) {
+      const loc = LANDMARKS.find(l => l.id === id);
+      if (loc) buildChallenge(loc, document.getElementById('challenge-container'));
+    }
+
+    function closeModal() {
+      playClickSound();
+      const modal = document.getElementById('landmark-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showFeedback(isSuccess, message) {
+      const el = document.getElementById('modal-feedback');
+      el.className = `rounded-2xl p-3 text-sm font-semibold text-center border-2 ${
+        isSuccess
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : 'bg-rose-50 text-rose-700 border-rose-200'
+      }`;
+      el.innerHTML = message;
+      el.classList.remove('hidden');
+    }
+
+    function completeLandmark(loc) {
+      playSuccessSound();
+      const isNew = !gameState.completed.includes(loc.id);
+      if (isNew) {
+        gameState.completed.push(loc.id);
+        gameState.xp += 150;
+        gameState.energy = Math.min(100, gameState.energy + 5);
+        saveState();
+        updateHUD();
+        renderMapLandmarks();
+        renderLocationsStrip();
+      }
+
+      showFeedback(true, `🎉 Xuất sắc! Bạn đã nhận được con dấu <strong>"${loc.stampTitle}"</strong> ${isNew ? '(+150 XP)' : ''}!`);
+
+      if (gameState.completed.length === LANDMARKS.length && isNew) {
+        setTimeout(() => {
+          closeModal();
+          showVictory();
+        }, 1400);
+      }
+    }
+
+    /* BUILD DIFFERENT MINI-GAMES */
+    function buildChallenge(loc, container) {
+      // 1. QUIZ (Ponagar & Cathedral)
+      if (loc.type === 'quiz') {
+        container.innerHTML = `
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-amber-700 uppercase mb-1"><i class="fa-solid fa-circle-question"></i> Câu hỏi nhanh</div>
+            <p class="font-bold text-slate-800 text-sm sm:text-base mb-3">${loc.question}</p>
+            <div class="grid grid-cols-1 gap-2">
+              ${loc.options.map((opt, idx) => `
+                <button onclick="checkQuizAnswer(${idx}, ${loc.correctIndex})"
+                  class="text-left px-3.5 py-2.5 rounded-xl bg-white border-2 border-slate-200 hover:border-sky-400 hover:bg-sky-50 font-semibold text-xs sm:text-sm text-slate-700 transition">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-sky-100 text-sky-700 font-bold text-xs mr-2">${String.fromCharCode(65 + idx)}</span>
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. CATCH SPECIALTIES (Beach)
+      else if (loc.type === 'catch_specialties') {
+        const items = [
+          { icon: '🐚', name: 'Vỏ sò biển', good: true },
+          { icon: '🪺', name: 'Yến sào', good: true },
+          { icon: '🩴', name: 'Dép cũ', good: false },
+          { icon: '⭐', name: 'Sao biển', good: true },
+          { icon: '🥫', name: 'Lon rác', good: false },
+          { icon: '🪵', name: 'Trầm hương', good: true }
+        ];
+        window.beachFound = 0;
+        container.innerHTML = `
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-sky-700 uppercase"><i class="fa-solid fa-basket-shopping"></i> Thu thập báu vật biển (Chọn 3 món đúng)</span>
+              <span id="beach-count" class="text-xs font-extrabold bg-sky-200 text-sky-800 px-2 py-0.5 rounded-lg">0/3</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              ${items.map((it, idx) => `
+                <button id="beach-btn-${idx}" onclick="pickBeachItem(${idx}, ${it.good})"
+                  class="flex flex-col items-center justify-center gap-1 p-3 rounded-2xl bg-white border-2 border-sky-200 hover:border-amber-400 hover:scale-105 transition">
+                  <span class="text-2xl">${it.icon}</span>
+                  <span class="text-[11px] font-bold text-slate-700">${it.name}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. FIND OCEAN CREATURE (Oceanography)
+      else if (loc.type === 'find_ocean') {
+        const creatures = [
+          { emoji: '🐙', name: 'Bạch tuộc' },
+          { emoji: '🐢', name: 'Rùa biển' },
+          { emoji: '🐋', name: 'Cá voi' },
+          { emoji: '🦈', name: 'Cá mập' },
+          { emoji: '🐡', name: 'Cá nóc' },
+          { emoji: '🐬', name: 'Cá heo' }
+        ];
+        const target = creatures[2]; // Cá voi (famous skeleton!)
+        container.innerHTML = `
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-indigo-700 uppercase mb-1"><i class="fa-solid fa-magnifying-glass"></i> Thử thách Thủy Cung</div>
+            <p class="text-sm font-bold text-slate-800 mb-3">Hãy chạm vào <strong>${target.name}</strong> — loài có bộ xương khổng lồ dài 18m được trưng bày tại Viện!</p>
+            <div class="grid grid-cols-3 gap-2.5 bg-gradient-to-b from-cyan-500 to-blue-700 p-3 rounded-2xl">
+              ${creatures.map((c, idx) => `
+                <button onclick="pickOceanCreature('${c.name}', '${target.name}')"
+                  class="fish-swim flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/15 hover:bg-white/30 backdrop-blur-sm border border-white/25 transition" style="animation-delay: ${idx * 0.25}s">
+                  <span class="text-3xl">${c.emoji}</span>
+                  <span class="text-[11px] font-semibold text-white mt-1">${c.name}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // 4. STACK STONES (Hon Chong)
+      else if (loc.type === 'stack_stones') {
+        window.stoneLevel = 0;
+        container.innerHTML = `
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-center">
+            <div class="text-xs font-bold text-teal-700 uppercase mb-1"><i class="fa-solid fa-layer-group"></i> Thử thách Xếp Đá Hòn Chồng</div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">Nhấn nút <strong>"Xếp đá lên"</strong> 4 lần để tạo thành tháp đá kỳ thú hướng ra biển!</p>
+            <div class="h-32 flex flex-col-reverse items-center justify-start bg-gradient-to-t from-amber-100 to-sky-100 rounded-2xl p-2 mb-3 border border-teal-200" id="stone-tower">
+              <div class="w-28 h-6 rounded-xl bg-slate-500 shadow-inner text-[10px] text-white font-bold flex items-center justify-center">Đế đá</div>
+            </div>
+            <button onclick="addStone()" id="btn-add-stone" class="bg-teal-500 hover:bg-teal-600 text-white font-bold text-sm px-5 py-2.5 rounded-2xl btn-tropical" style="box-shadow: 0 5px 0 #0f766e;">
+              🪨 Xếp đá lên (<span id="stone-count">0</span>/4)
+            </button>
+          </div>
+        `;
+      }
+
+      // 5. FOOD MATCH (Cho Dam)
+      else if (loc.type === 'food_match') {
+        const foods = [
+          { id: 1, label: '🍜 Bún chả cá', isSpecial: true },
+          { id: 2, label: '🍢 Nem nướng Ninh Hòa', isSpecial: true },
+          { id: 3, label: '🍕 Pizza Ý', isSpecial: false },
+          { id: 4, label: '🥞 Bánh căn hải sản', isSpecial: true },
+          { id: 5, label: '🍣 Sushi Nhật', isSpecial: false },
+          { id: 6, label: '🥗 Gỏi cá mai', isSpecial: true }
+        ];
+        window.foodPicked = 0;
+        container.innerHTML = `
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-rose-700 uppercase"><i class="fa-solid fa-utensils"></i> Chọn 3 đặc sản Nha Trang</span>
+              <span id="food-count" class="text-xs font-extrabold bg-rose-200 text-rose-800 px-2 py-0.5 rounded-lg">0/3</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              ${foods.map(f => `
+                <button id="food-btn-${f.id}" onclick="pickFood(${f.id}, ${f.isSpecial})"
+                  class="px-3 py-2.5 rounded-xl bg-white border-2 border-rose-200 hover:border-rose-400 font-bold text-xs sm:text-sm text-slate-700 transition text-left">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // 6. CABLE CAR REFLEX (Hon Tre)
+      else if (loc.type === 'cable_reflex') {
+        window.cablePos = 0;
+        container.innerHTML = `
+          <div class="bg-violet-50 border border-violet-200 rounded-2xl p-4 text-center">
+            <div class="text-xs font-bold text-violet-700 uppercase mb-1"><i class="fa-solid fa-cable-car"></i> Cáp Treo Vượt Biển</div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-3">Nhấn <strong>"Đưa cáp treo qua đảo"</strong> để vượt vịnh Nha Trang tới VinWonders!</p>
+            <div class="relative w-full h-16 bg-gradient-to-r from-sky-400 to-cyan-500 rounded-2xl overflow-hidden flex items-center px-3 mb-3 border border-violet-200">
+              <div class="w-full h-1 bg-white/80 rounded-full"></div>
+              <div id="mini-cable-car" class="absolute left-3 text-2xl transition-all duration-300">🚡</div>
+              <div class="absolute right-2 text-2xl">🏝️</div>
+            </div>
+            <button onclick="moveCableCar()" class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm px-5 py-2.5 rounded-2xl" style="box-shadow: 0 5px 0 #4c1d95;">
+              Chạy cáp treo (<span id="cable-pct">0</span>%)
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    /* MINI-GAME HANDLERS */
+    function checkQuizAnswer(selected, correct) {
+      if (selected === correct) {
+        completeLandmark(currentLandmark);
+      } else {
+        playWrongSound();
+        showFeedback(false, 'Chưa chính xác rồi! Bạn thử đọc lại thông tin gợi ý phía trên nhé.');
+      }
+    }
+
+    function pickBeachItem(idx, isGood) {
+      const btn = document.getElementById(`beach-btn-${idx}`);
+      if (!btn || btn.disabled) return;
+      if (isGood) {
+        playClickSound();
+        btn.disabled = true;
+        btn.classList.add('bg-emerald-100', 'border-emerald-400', 'opacity-80');
+        window.beachFound++;
+        document.getElementById('beach-count').textContent = `${window.beachFound}/3`;
+        if (window.beachFound >= 3) completeLandmark(currentLandmark);
+      } else {
+        playWrongSound();
+        btn.classList.add('bg-rose-100', 'border-rose-400');
+        showFeedback(false, 'Ôi, đó là rác thải biển! Hãy chọn những báu vật thiên nhiên của Nha Trang nhé.');
+      }
+    }
+
+    function pickOceanCreature(name, target) {
+      if (name === target) {
+        completeLandmark(currentLandmark);
+      } else {
+        playWrongSound();
+        showFeedback(false, `Đó là ${name}! Hãy tìm loài <strong>${target}</strong> có bộ xương 18m nhé.`);
+      }
+    }
+
+    function addStone() {
+      if (window.stoneLevel >= 4) return;
+      playClickSound();
+      window.stoneLevel++;
+      const tower = document.getElementById('stone-tower');
+      const widths = ['w-24', 'w-20', 'w-16', 'w-12'];
+      const colors = ['bg-slate-400', 'bg-stone-500', 'bg-slate-600', 'bg-amber-500'];
+      const stone = document.createElement('div');
+      stone.className = `${widths[window.stoneLevel - 1]} h-5 rounded-xl ${colors[window.stoneLevel - 1]} shadow mb-0.5 transition-all`;
+      tower.appendChild(stone);
+      document.getElementById('stone-count').textContent = window.stoneLevel;
+      if (window.stoneLevel >= 4) {
+        document.getElementById('btn-add-stone').disabled = true;
+        completeLandmark(currentLandmark);
+      }
+    }
+
+    function pickFood(id, isSpecial) {
+      const btn = document.getElementById(`food-btn-${id}`);
+      if (!btn || btn.disabled) return;
+      if (isSpecial) {
+        playClickSound();
+        btn.disabled = true;
+        btn.classList.add('bg-emerald-100', 'border-emerald-400', 'text-emerald-800');
+        window.foodPicked++;
+        document.getElementById('food-count').textContent = `${window.foodPicked}/3`;
+        if (window.foodPicked >= 3) completeLandmark(currentLandmark);
+      } else {
+        playWrongSound();
+        btn.classList.add('bg-rose-100', 'border-rose-400');
+        showFeedback(false, 'Món này không phải đặc sản truyền thống của Nha Trang rồi!');
+      }
+    }
+
+    function moveCableCar() {
+      if (window.cablePos >= 100) return;
+      playClickSound();
+      window.cablePos = Math.min(100, window.cablePos + 25);
+      const car = document.getElementById('mini-cable-car');
+      car.style.left = `calc(${window.cablePos * 0.8}% + 12px)`;
+      document.getElementById('cable-pct').textContent = window.cablePos;
+      if (window.cablePos >= 100) {
+        completeLandmark(currentLandmark);
+      }
+    }
+
+    /* =========================================
+       6. PASSPORT & RESET
+       ========================================= */
+    function openPassport() {
+      playClickSound();
+      const grid = document.getElementById('passport-grid');
+      grid.innerHTML = LANDMARKS.map(loc => {
+        const isDone = gameState.completed.includes(loc.id);
+        return `
+          <div onclick="closePassport(); openLandmark('${loc.id}')"
+            class="cursor-pointer rounded-2xl p-3.5 border-2 transition flex flex-col justify-between min-h-[145px]
+            ${isDone
+              ? 'bg-white border-emerald-300 shadow-md hover:-translate-y-1'
+              : 'bg-slate-50 border-dashed border-slate-300 opacity-75 hover:opacity-100'}">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-2xl ${isDone ? '' : 'grayscale'}">${loc.emoji}</span>
+              ${isDone
+                ? `<span class="stamp-circle text-[9px] font-extrabold text-emerald-600 border-emerald-500 px-2 py-0.5 rounded-lg">ĐÃ ĐẾN</span>`
+                : `<span class="text-[10px] font-bold text-slate-400 bg-slate-200 px-2 py-0.5 rounded-lg">Chưa mở</span>`
+              }
+            </div>
+            <div class="mt-2">
+              <h4 class="font-display font-bold text-sm ${isDone ? 'text-ocean-800' : 'text-slate-500'}">${loc.shortName}</h4>
+              <p class="text-[11px] text-slate-500 line-clamp-2 mt-0.5">${isDone ? loc.fact : 'Hãy ghé thăm địa danh này trên bản đồ để mở khóa thẻ kỷ niệm!'}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('passport-summary').textContent = `Đã thu thập ${gameState.completed.length}/7 con dấu`;
+      const modal = document.getElementById('passport-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePassport() {
+      const modal = document.getElementById('passport-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      playClickSound();
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function resetGame() {
+      gameState = { completed: [], xp: 0, energy: 100 };
+      saveState();
+      updateHUD();
+      renderMapLandmarks();
+      renderLocationsStrip();
+      closeResetModal();
+      document.getElementById('victory-modal').classList.add('hidden');
+      document.getElementById('victory-modal').classList.remove('flex');
+      playClickSound();
+    }
+
+    /* =========================================
+       7. VICTORY & CONFETTI CELEBRATION
+       ========================================= */
+    function showVictory() {
+      playVictoryFanfare();
+      document.getElementById('victory-xp').textContent = `${gameState.xp} XP`;
+      const modal = document.getElementById('victory-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#0ea5e9', '#fbbf24', '#f43f5e', '#10b981', '#8b5cf6', '#f97316'];
+      const particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: Math.random() * 10 + 5,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.5 + 2.5,
+        vx: Math.random() * 2 - 1,
+        angle: Math.random() * 360,
+        spin: Math.random() * 8 - 4
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 220) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // Boot game on load
+    window.addEventListener('DOMContentLoaded', loadState);
+  </script>
+</body>
+</html>

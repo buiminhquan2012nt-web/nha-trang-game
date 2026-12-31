@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Hành Trình Khám Phá Nha Trang</title>
+  <title>Hành Trình Khám Phá Nha Trang - Phiên Bản Nâng Cấp</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Quicksand & Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome for crisp icons -->
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -30,17 +31,7 @@
               600: '#0284c7',
               700: '#0369a1',
               800: '#075985',
-            },
-            sand: {
-              50: '#fffdf7',
-              100: '#fef3c7',
-              200: '#fde68a',
-              400: '#fbbf24',
-              500: '#f59e0b',
-            },
-            coral: {
-              400: '#fb7185',
-              500: '#f43f5e',
+              900: '#0c4a6e',
             }
           }
         }
@@ -54,6 +45,12 @@
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
+      transition: background 0.6s ease, color 0.4s ease;
+    }
+
+    body.night-mode {
+      background: linear-gradient(180deg, #020617 0%, #0f172a 55%, #1e293b 100%);
+      color: #f1f5f9;
     }
 
     /* Animated ocean waves */
@@ -82,13 +79,29 @@
     /* Unvisited landmark pulse */
     @keyframes markerPulse {
       0% { transform: scale(1); opacity: 0.9; }
-      70% { transform: scale(1.65); opacity: 0; }
-      100% { transform: scale(1.65); opacity: 0; }
+      70% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
     }
     .pulse-ring {
       animation: markerPulse 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
       transform-box: fill-box;
       transform-origin: center;
+    }
+
+    /* Star twinkle in night mode */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .star-twinkle {
+      animation: twinkle 3s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* Night glow effects on SVG */
+    .night-glow {
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.9)) drop-shadow(0 0 14px rgba(244, 114, 182, 0.6));
     }
 
     /* Landmark hover & active */
@@ -112,30 +125,52 @@
 
     /* Glassmorphism panels */
     .glass-panel {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 2px solid rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 12px 30px -8px rgba(2, 132, 199, 0.18);
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    body.night-mode .glass-panel {
+      background: rgba(15, 23, 42, 0.85);
+      border-color: rgba(56, 189, 248, 0.25);
+      box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
     }
 
-    /* 3D playful button */
+    /* Night mode map container */
+    #map-wrapper {
+      transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+    body.night-mode #map-wrapper {
+      border-color: #334155;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 3D playful buttons */
     .btn-tropical {
       transition: all 0.15s ease;
-      box-shadow: 0 5px 0 #0369a1;
+      box-shadow: 0 4px 0 #0369a1;
     }
     .btn-tropical:active {
-      transform: translateY(4px);
+      transform: translateY(3px);
       box-shadow: 0 1px 0 #0369a1;
     }
-
     .btn-sun {
       transition: all 0.15s ease;
-      box-shadow: 0 5px 0 #d97706;
+      box-shadow: 0 4px 0 #d97706;
     }
     .btn-sun:active {
-      transform: translateY(4px);
+      transform: translateY(3px);
       box-shadow: 0 1px 0 #d97706;
+    }
+    .btn-purple {
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 #6d28d9;
+    }
+    .btn-purple:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #6d28d9;
     }
 
     /* Passport stamp styling */
@@ -154,10 +189,21 @@
       animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
-    /* Sea creature swim in mini-game */
+    /* Toast notification animation */
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translateX(100%); }
+      15% { opacity: 1; transform: translateX(0); }
+      85% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; transform: translateX(100%); }
+    }
+    .toast-anim {
+      animation: slideInRight 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Sea creature swim */
     @keyframes swimBounce {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-8px) scale(1.05); }
+      50% { transform: translateY(-7px) scale(1.06); }
     }
     .fish-swim {
       animation: swimBounce 2.2s ease-in-out infinite;
@@ -166,65 +212,75 @@
     /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #e0f2fe; border-radius: 99px; }
+    body.night-mode ::-webkit-scrollbar-track { background: #1e293b; }
     ::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 99px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-800">
 
-  <!-- Confetti Canvas (for 7/7 celebration) -->
-  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+  <!-- Confetti Canvas (for 10/10 celebration) -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-[60] w-full h-full"></canvas>
+
+  <!-- Toast Container for Badges & Milestones -->
+  <div id="toast-container" class="fixed top-20 right-3 z-[55] flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
 
   <!-- TOP STATUS BAR -->
   <header class="sticky top-0 z-30 px-3 pt-3 pb-1 md:px-6">
-    <div class="max-w-6xl mx-auto glass-panel rounded-3xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto glass-panel rounded-3xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       
       <!-- Brand / Title -->
       <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center text-white shadow-md">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center text-white shadow-md shrink-0">
           <i class="fa-solid fa-umbrella-beach text-lg"></i>
         </div>
         <div>
-          <h1 class="font-display font-bold text-base sm:text-lg leading-tight text-ocean-800">
+          <h1 class="font-display font-bold text-base sm:text-lg leading-tight text-ocean-800 dark:text-sky-300">
             Khám Phá Nha Trang
           </h1>
-          <p class="text-[11px] font-medium text-sky-600 hidden sm:block">Hành trình biển đảo & di sản Khánh Hòa</p>
+          <p class="text-[11px] font-medium text-sky-600 dark:text-sky-400/80 hidden sm:block">10 Địa Danh • Nhiệm Vụ & Huy Hiệu</p>
         </div>
       </div>
 
-      <!-- Player Stats -->
-      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+      <!-- Player Stats & Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
         <!-- Progress -->
-        <div class="flex items-center gap-1.5 bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-2xl" title="Địa điểm đã khám phá">
+        <div class="flex items-center gap-1.5 bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-sky-700/60 px-2.5 py-1.5 rounded-2xl" title="Địa điểm đã khám phá">
           <i class="fa-solid fa-map-location-dot text-sky-500"></i>
-          <span class="font-bold text-sm text-sky-900"><span id="stat-progress">0</span>/7</span>
+          <span class="font-bold text-xs sm:text-sm text-sky-900 dark:text-sky-100"><span id="stat-progress">0</span>/10</span>
         </div>
 
         <!-- XP -->
-        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-2xl" title="Điểm kinh nghiệm">
+        <div class="flex items-center gap-1.5 bg-amber-50 dark:bg-slate-800 border border-amber-200 dark:border-amber-600/50 px-2.5 py-1.5 rounded-2xl" title="Điểm kinh nghiệm">
           <i class="fa-solid fa-star text-amber-500"></i>
-          <span class="font-bold text-sm text-amber-900" id="stat-xp">0 XP</span>
+          <span class="font-bold text-xs sm:text-sm text-amber-900 dark:text-amber-300" id="stat-xp">0 XP</span>
         </div>
 
-        <!-- Energy -->
-        <div class="hidden md:flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-2xl" title="Năng lượng du lịch">
-          <i class="fa-solid fa-bolt text-emerald-500"></i>
-          <span class="font-bold text-sm text-emerald-900" id="stat-energy">100%</span>
-        </div>
+        <!-- Missions & Badges Button -->
+        <button onclick="openMissions()" class="flex items-center gap-1.5 bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-600 hover:to-purple-700 text-white font-bold text-xs sm:text-sm px-3 py-1.5 rounded-2xl btn-purple">
+          <i class="fa-solid fa-medal"></i>
+          <span class="hidden sm:inline">Nhiệm vụ</span>
+          <span class="bg-white/25 px-1.5 py-0.5 rounded-lg text-[11px]"><span id="stat-badges">0</span>/5</span>
+        </button>
 
-        <!-- Stamps Button (Opens Passport) -->
-        <button onclick="openPassport()" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-2xl btn-sun">
+        <!-- Passport Button -->
+        <button onclick="openPassport()" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs sm:text-sm px-3 py-1.5 rounded-2xl btn-sun">
           <i class="fa-solid fa-passport"></i>
-          <span>Sổ Tay</span>
+          <span class="hidden sm:inline">Sổ Tay</span>
           <span class="bg-white/25 px-1.5 py-0.5 rounded-lg text-[11px]" id="stat-stamps">0</span>
         </button>
 
+        <!-- Day / Night Mode Toggle -->
+        <button id="btn-theme" onclick="toggleTheme()" class="w-9 h-9 rounded-2xl bg-indigo-100 dark:bg-amber-400/20 hover:bg-indigo-200 dark:hover:bg-amber-400/30 text-indigo-700 dark:text-amber-300 flex items-center justify-center transition" title="Chuyển chế độ Ngày / Đêm">
+          <i class="fa-solid fa-moon" id="icon-theme"></i>
+        </button>
+
         <!-- Sound Toggle -->
-        <button id="btn-sound" onclick="toggleSound()" class="w-9 h-9 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center transition" title="Bật/Tắt âm thanh">
+        <button id="btn-sound" onclick="toggleSound()" class="w-9 h-9 rounded-2xl bg-sky-100 dark:bg-slate-800 hover:bg-sky-200 dark:hover:bg-slate-700 text-sky-700 dark:text-sky-300 flex items-center justify-center transition" title="Bật/Tắt âm thanh">
           <i class="fa-solid fa-volume-high" id="icon-sound"></i>
         </button>
 
         <!-- Reset Button -->
-        <button onclick="confirmReset()" class="w-9 h-9 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-500 flex items-center justify-center transition" title="Chơi lại từ đầu">
+        <button onclick="confirmReset()" class="w-9 h-9 rounded-2xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-500 flex items-center justify-center transition" title="Chơi lại từ đầu">
           <i class="fa-solid fa-rotate-right"></i>
         </button>
       </div>
@@ -232,56 +288,97 @@
   </header>
 
   <!-- MAIN CONTENT AREA -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 py-3 md:px-6 flex flex-col gap-4">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 py-3 md:px-6 flex flex-col gap-3.5">
     
     <!-- Quick Guide Banner -->
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-white/75 border border-sky-100 rounded-2xl px-4 py-2.5 shadow-sm">
-      <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
-        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 text-amber-600 font-bold shrink-0">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 glass-panel rounded-2xl px-4 py-2.5">
+      <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 font-bold shrink-0">
           <i class="fa-solid fa-compass text-xs"></i>
         </span>
-        <span id="guide-text">Chạm vào các <strong>địa điểm đang nhấp nháy</strong> trên bản đồ để khám phá và thu thập đủ <strong>7 con dấu du lịch</strong> nhé!</span>
+        <span id="guide-text">Chạm vào <strong>10 địa danh</strong> trên bản đồ để săn con dấu, làm nhiệm vụ & mở khóa <strong>5 huy hiệu</strong>!</span>
       </div>
-      <div class="flex items-center gap-3 text-[11px] font-semibold shrink-0">
-        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span> Chưa khám phá</span>
+      <div class="flex items-center gap-3 text-[11px] font-semibold shrink-0 dark:text-slate-300">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span> Chưa đến</span>
         <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Đã hoàn thành</span>
       </div>
     </div>
 
     <!-- INTERACTIVE MAP CONTAINER -->
-    <div class="relative w-full rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-b from-sky-300 via-cyan-200 to-sky-400">
+    <div id="map-wrapper" class="relative w-full rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-sky-300">
       
-      <!-- Decorative Sun Overlay -->
-      <div class="absolute top-4 right-5 pointer-events-none hidden sm:block">
-        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-200 via-amber-300 to-orange-400 shadow-[0_0_40px_rgba(251,191,36,0.75)] flex items-center justify-center">
-          <i class="fa-solid fa-sun text-yellow-50/70 text-2xl animate-spin" style="animation-duration: 24s;"></i>
+      <!-- Decorative Sun / Moon Badge -->
+      <div id="celestial-badge" class="absolute top-3.5 right-4 pointer-events-none hidden sm:block z-10 transition-all duration-500">
+        <div id="celestial-orb" class="w-14 h-14 rounded-full bg-gradient-to-br from-yellow-200 via-amber-300 to-orange-400 shadow-[0_0_35px_rgba(251,191,36,0.85)] flex items-center justify-center">
+          <i id="celestial-icon" class="fa-solid fa-sun text-yellow-50/90 text-2xl"></i>
         </div>
       </div>
 
       <!-- SVG Artistic Map of Nha Trang -->
       <svg id="nhatrang-map" viewBox="0 0 1000 580" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="seaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <!-- Day Gradients -->
+          <linearGradient id="seaGradDay" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#38bdf8"/>
             <stop offset="50%" stop-color="#0ea5e9"/>
             <stop offset="100%" stop-color="#0284c7"/>
           </linearGradient>
-          <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="landGradDay" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#86efac"/>
             <stop offset="45%" stop-color="#4ade80"/>
             <stop offset="100%" stop-color="#22c55e"/>
           </linearGradient>
-          <linearGradient id="sandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="sandGradDay" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#fef3c7"/>
             <stop offset="100%" stop-color="#fde68a"/>
           </linearGradient>
+
+          <!-- Night Gradients -->
+          <linearGradient id="seaGradNight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="50%" stop-color="#1e3a8a"/>
+            <stop offset="100%" stop-color="#0c4a6e"/>
+          </linearGradient>
+          <linearGradient id="landGradNight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#065f46"/>
+            <stop offset="50%" stop-color="#064e3b"/>
+            <stop offset="100%" stop-color="#022c22"/>
+          </linearGradient>
+          <linearGradient id="sandGradNight" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#475569"/>
+            <stop offset="100%" stop-color="#64748b"/>
+          </linearGradient>
+
+          <!-- Moon reflection gradient -->
+          <linearGradient id="moonReflect" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+          </linearGradient>
+
           <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0369a1" flood-opacity="0.35"/>
           </filter>
         </defs>
 
         <!-- Ocean Background -->
-        <rect width="1000" height="580" fill="url(#seaGrad)" />
+        <rect id="svg-ocean" width="1000" height="580" fill="url(#seaGradDay)" />
+
+        <!-- Night Stars & Moon Reflection (Hidden in Day Mode) -->
+        <g id="night-sky-layer" opacity="0" style="transition: opacity 0.6s ease;">
+          <!-- Twinkling Stars over Ocean/Sky -->
+          <circle cx="520" cy="48" r="2.2" fill="#fef9c3" class="star-twinkle" />
+          <circle cx="620" cy="85" r="1.8" fill="#ffffff" class="star-twinkle" style="animation-delay: 0.7s;" />
+          <circle cx="710" cy="40" r="2.5" fill="#fef08a" class="star-twinkle" style="animation-delay: 1.2s;" />
+          <circle cx="840" cy="70" r="1.9" fill="#e0f2fe" class="star-twinkle" style="animation-delay: 0.3s;" />
+          <circle cx="920" cy="110" r="2.4" fill="#fef9c3" class="star-twinkle" style="animation-delay: 1.8s;" />
+          <circle cx="680" cy="175" r="1.6" fill="#ffffff" class="star-twinkle" style="animation-delay: 2.1s;" />
+          <circle cx="880" cy="210" r="2.0" fill="#fde047" class="star-twinkle" style="animation-delay: 0.9s;" />
+          <circle cx="585" cy="260" r="1.5" fill="#ffffff" class="star-twinkle" style="animation-delay: 1.5s;" />
+          <!-- Moon Reflection shimmer on the sea -->
+          <ellipse cx="890" cy="130" rx="55" ry="12" fill="url(#moonReflect)" />
+          <ellipse cx="890" cy="158" rx="42" ry="9" fill="url(#moonReflect)" opacity="0.7" />
+          <ellipse cx="890" cy="182" rx="28" ry="6" fill="url(#moonReflect)" opacity="0.5" />
+        </g>
 
         <!-- Animated Ocean Waves / Ripples -->
         <g class="wave-anim-1" opacity="0.28" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round">
@@ -297,24 +394,24 @@
         </g>
 
         <!-- Floating Clouds -->
-        <g class="cloud-anim" opacity="0.85" fill="#ffffff">
+        <g id="svg-clouds" class="cloud-anim" opacity="0.85" fill="#ffffff">
           <path d="M660 65 a18 18 0 0 1 32 -8 a22 22 0 0 1 40 8 a16 16 0 0 1 18 22 h-92 a14 14 0 0 1 2 -22 z"/>
           <path d="M80 65 a14 14 0 0 1 24 -6 a18 18 0 0 1 32 6 a12 12 0 0 1 14 18 h-72 a12 12 0 0 1 2 -18 z"/>
         </g>
 
         <!-- Mainland Coastline (Sandy Beach Outer Layer) -->
-        <path d="M0,0 L465,0 C495,60 445,105 470,165 C495,220 420,275 430,350 C440,425 495,485 455,580 L0,580 Z"
-              fill="url(#sandGrad)" stroke="#fcd34d" stroke-width="4" filter="url(#softShadow)" />
+        <path id="svg-sand" d="M0,0 L465,0 C495,60 445,105 470,165 C495,220 420,275 430,350 C440,425 495,485 455,580 L0,580 Z"
+              fill="url(#sandGradDay)" stroke="#fcd34d" stroke-width="4" filter="url(#softShadow)" />
 
         <!-- Mainland Green Landmass -->
-        <path d="M0,0 L435,0 C465,60 415,108 440,168 C465,222 390,278 400,352 C410,425 462,482 422,580 L0,580 Z"
-              fill="url(#landGrad)" />
+        <path id="svg-land" d="M0,0 L435,0 C465,60 415,108 440,168 C465,222 390,278 400,352 C410,425 462,482 422,580 L0,580 Z"
+              fill="url(#landGradDay)" />
 
-        <!-- Rolling Hills & Decorative Greenery on Mainland -->
-        <path d="M0,120 Q120,60 220,150 Q140,210 0,210 Z" fill="#16a34a" opacity="0.32" />
+        <!-- Rolling Hills -->
+        <path d="M0,120 Q120,60 220,150 Q140,210 0,210 Z" fill="#16a34a" opacity="0.28" />
         <path d="M0,360 Q140,300 240,420 Q120,500 0,500 Z" fill="#15803d" opacity="0.25" />
 
-        <!-- Cai River flowing through Nha Trang north-ish -->
+        <!-- Cai River -->
         <path d="M0,180 C120,190 190,155 280,175 C350,190 390,170 465,172"
               fill="none" stroke="#38bdf8" stroke-width="18" stroke-linecap="round" />
         <path d="M0,180 C120,190 190,155 280,175 C350,190 390,170 465,172"
@@ -322,15 +419,15 @@
 
         <!-- Tran Phu Coastal Road -->
         <path d="M415,15 C445,70 398,118 420,175 C445,228 375,280 385,355 C394,428 438,485 405,565"
-              fill="none" stroke="#f1f5f9" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+              fill="none" stroke="#f1f5f9" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
         <path d="M415,15 C445,70 398,118 420,175 C445,228 375,280 385,355 C394,428 438,485 405,565"
               fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 8" />
 
-        <!-- Connecting Travel Path (dotted) between Landmarks -->
-        <path d="M350,82 L310,165 L255,260 L340,295 L220,355 L350,475 L730,360"
-              fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="6 7" opacity="0.75" />
+        <!-- Connecting Travel Path -->
+        <path d="M370,68 L175,115 L310,165 L145,235 L255,260 L370,280 L300,340 L185,375 L345,445 L415,525 M345,445 L745,350"
+              fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 7" opacity="0.65" />
 
-        <!-- Decorative Boats on the Bay -->
+        <!-- Decorative Boats -->
         <g class="boat-bob" transform="translate(595, 195)">
           <path d="M0,18 Q18,28 38,18 L34,12 L4,12 Z" fill="#f97316"/>
           <path d="M18,12 L18,-10 L32,8 Z" fill="#fffdf7"/>
@@ -342,55 +439,51 @@
           <rect x="16" y="-12" width="3" height="24" fill="#78350f"/>
         </g>
 
-        <!-- HON TRE ISLAND (VinWonders) -->
+        <!-- HON TRE ISLAND -->
         <g filter="url(#softShadow)">
-          <!-- Island Sandy Shore -->
-          <path d="M635,340 C650,275 735,235 820,260 C910,285 955,365 920,425 C885,485 770,490 695,450 C630,415 620,395 635,340 Z"
-                fill="url(#sandGrad)" stroke="#fcd34d" stroke-width="3"/>
-          <!-- Island Green Interior -->
-          <path d="M655,345 C668,292 742,258 815,278 C890,300 928,365 898,415 C868,462 770,468 708,434 C652,404 645,388 655,345 Z"
-                fill="url(#landGrad)" />
-          <!-- Mini Mountain on Island -->
+          <path id="svg-island-sand" d="M635,340 C650,275 735,235 820,260 C910,285 955,365 920,425 C885,485 770,490 695,450 C630,415 620,395 635,340 Z"
+                fill="url(#sandGradDay)" stroke="#fcd34d" stroke-width="3"/>
+          <path id="svg-island-land" d="M655,345 C668,292 742,258 815,278 C890,300 928,365 898,415 C868,462 770,468 708,434 C652,404 645,388 655,345 Z"
+                fill="url(#landGradDay)" />
           <path d="M745,380 L795,295 L845,380 Z" fill="#15803d" opacity="0.45"/>
-          <text x="815" y="425" text-anchor="middle" fill="#14532d" font-weight="700" font-size="13" opacity="0.8">VỊNH NHA TRANG</text>
+          <text x="815" y="425" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="13" opacity="0.85">VỊNH NHA TRANG</text>
         </g>
 
-        <!-- CABLE CAR crossing the sea from Cau Da to Hon Tre -->
-        <line x1="400" y1="455" x2="675" y2="355" stroke="#ffffff" stroke-width="2.5" opacity="0.85"/>
-        <line x1="400" y1="462" x2="675" y2="362" stroke="#cbd5e1" stroke-width="2" opacity="0.7"/>
-        <!-- Cable Car Tower -->
-        <path d="M532,418 L540,390 L548,418" fill="none" stroke="#334155" stroke-width="3"/>
-        <g class="cable-car">
-          <rect x="470" y="388" width="16" height="12" rx="4" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
-          <line x1="478" y1="382" x2="478" y2="388" stroke="#334155" stroke-width="2"/>
+        <!-- CABLE CAR crossing the sea -->
+        <g id="svg-cable-line">
+          <line x1="400" y1="455" x2="675" y2="355" stroke="#ffffff" stroke-width="2.5" opacity="0.85"/>
+          <line x1="400" y1="462" x2="675" y2="362" stroke="#cbd5e1" stroke-width="2" opacity="0.7"/>
+          <path d="M532,418 L540,390 L548,418" fill="none" stroke="#334155" stroke-width="3"/>
+          <g id="svg-cable-car" class="cable-car">
+            <rect x="470" y="388" width="18" height="13" rx="4" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+            <line x1="479" y1="382" x2="479" y2="388" stroke="#334155" stroke-width="2"/>
+          </g>
         </g>
 
-        <!-- Little Island Label -->
-        <text x="580" y="140" fill="#ffffff" font-family="Quicksand" font-weight="700" font-size="22" opacity="0.32" letter-spacing="3">BIỂN ĐÔNG</text>
-        <text x="160" y="485" fill="#14532d" font-family="Quicksand" font-weight="700" font-size="18" opacity="0.45">TP. NHA TRANG</text>
+        <!-- Labels -->
+        <text x="580" y="135" fill="#ffffff" font-family="Quicksand" font-weight="700" font-size="22" opacity="0.28" letter-spacing="3">BIỂN ĐÔNG</text>
+        <text x="95" y="515" fill="#ffffff" font-family="Quicksand" font-weight="700" font-size="17" opacity="0.45">TP. NHA TRANG</text>
 
-        <!-- INTERACTIVE LANDMARK PINS (Injected dynamically by JS for crisp state updates) -->
+        <!-- INTERACTIVE LANDMARK PINS -->
         <g id="landmarks-layer"></g>
       </svg>
     </div>
 
-    <!-- Bottom Quick Location Strip (Mobile-friendly tap navigation) -->
+    <!-- Bottom Quick Location Strip -->
     <div class="glass-panel rounded-3xl p-3">
       <div class="flex items-center justify-between mb-2 px-1">
-        <h2 class="font-display font-bold text-sm text-ocean-800 flex items-center gap-1.5">
-          <i class="fa-solid fa-route text-sky-500"></i> Danh sách 7 Điểm Đến Nổi Bật
+        <h2 class="font-display font-bold text-sm text-ocean-800 dark:text-sky-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-route text-sky-500"></i> 10 Điểm Đến Nổi Bật
         </h2>
-        <span class="text-[11px] font-semibold text-slate-500" id="completed-badge-text">Bắt đầu hành trình nào!</span>
+        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400" id="completed-badge-text">Bắt đầu hành trình nào!</span>
       </div>
-      <div id="locations-strip" class="flex gap-2 overflow-x-auto pb-1.5">
-        <!-- Buttons injected by JS -->
-      </div>
+      <div id="locations-strip" class="flex gap-2 overflow-x-auto pb-1.5"></div>
     </div>
   </main>
 
   <!-- EXPLORATION & MINI-GAME MODAL -->
-  <div id="landmark-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/55 backdrop-blur-sm">
-    <div class="modal-pop w-full max-w-xl bg-white rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] border-4 border-sky-100">
+  <div id="landmark-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-xl bg-white dark:bg-slate-900 rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] border-4 border-sky-100 dark:border-slate-700">
       
       <!-- Modal Header -->
       <div id="modal-header" class="p-4 sm:p-5 text-white flex items-center justify-between relative overflow-hidden">
@@ -406,44 +499,91 @@
         </button>
       </div>
 
-      <!-- Modal Body (Scrollable) -->
+      <!-- Modal Body -->
       <div class="p-4 sm:p-5 overflow-y-auto flex-1 flex flex-col gap-4">
-        
-        <!-- Fun Fact / Info Card -->
-        <div class="bg-sky-50 border border-sky-100 rounded-2xl p-3.5 text-sm text-slate-700 leading-relaxed">
+        <!-- Info Card -->
+        <div class="bg-sky-50 dark:bg-slate-800 border border-sky-100 dark:border-slate-700 rounded-2xl p-3.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
           <p id="modal-desc"></p>
-          <div class="mt-2 pt-2 border-t border-sky-200/70 flex items-start gap-2 text-xs text-sky-800 font-medium">
+          <div class="mt-2 pt-2 border-t border-sky-200/70 dark:border-slate-700 flex items-start gap-2 text-xs text-sky-800 dark:text-sky-300 font-medium">
             <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
             <span id="modal-fact"></span>
           </div>
         </div>
 
-        <!-- Mini-game / Challenge Container -->
-        <div id="challenge-container" class="flex flex-col gap-3">
-          <!-- Dynamically injected based on location -->
-        </div>
+        <!-- Mini-game Container -->
+        <div id="challenge-container" class="flex flex-col gap-3"></div>
 
         <!-- Feedback Message -->
         <div id="modal-feedback" class="hidden rounded-2xl p-3 text-sm font-semibold text-center"></div>
       </div>
 
       <!-- Modal Footer -->
-      <div id="modal-footer" class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-        <span class="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
-          <i class="fa-solid fa-award text-amber-500"></i> Phần thưởng: <strong class="text-amber-600">+150 XP & 1 Con dấu</strong>
+      <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-award text-amber-500"></i> Phần thưởng: <strong class="text-amber-600 dark:text-amber-400">+150 XP & 1 Con dấu</strong>
         </span>
-        <button onclick="closeModal()" class="text-xs font-bold text-slate-500 hover:text-slate-700 px-3 py-1.5 rounded-xl hover:bg-slate-200 transition">
+        <button onclick="closeModal()" class="text-xs font-bold text-slate-500 dark:text-slate-300 hover:text-slate-700 px-3 py-1.5 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition">
           Đóng
         </button>
       </div>
     </div>
   </div>
 
-  <!-- PASSPORT / TRAVEL JOURNAL MODAL -->
-  <div id="passport-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/55 backdrop-blur-sm">
-    <div class="modal-pop w-full max-w-3xl bg-[#fffdf7] rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border-4 border-amber-200">
+  <!-- MISSIONS & BADGES MODAL -->
+  <div id="missions-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-2xl bg-white dark:bg-slate-900 rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border-4 border-violet-200 dark:border-violet-700/60">
       
-      <!-- Passport Header -->
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-violet-600 to-purple-600 p-4 sm:p-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl">
+            <i class="fa-solid fa-medal"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-lg sm:text-xl">Nhiệm Vụ & Huy Hiệu</h2>
+            <p class="text-xs text-purple-100">Hoàn thành chuỗi thử thách để nhận thưởng XP</p>
+          </div>
+        </div>
+        <button onclick="closeMissions()" class="w-9 h-9 rounded-full bg-white/25 hover:bg-white/40 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Summary Bar -->
+      <div class="grid grid-cols-3 gap-2 p-3.5 bg-violet-50 dark:bg-slate-800/90 border-b border-violet-100 dark:border-slate-700 text-center">
+        <div>
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Tổng XP</div>
+          <div class="text-base sm:text-lg font-extrabold text-amber-600 dark:text-amber-400" id="m-stat-xp">0</div>
+        </div>
+        <div class="border-x border-violet-200 dark:border-slate-700">
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Con dấu</div>
+          <div class="text-base sm:text-lg font-extrabold text-sky-600 dark:text-sky-400" id="m-stat-stamps">0/10</div>
+        </div>
+        <div>
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Huy hiệu</div>
+          <div class="text-base sm:text-lg font-extrabold text-violet-600 dark:text-violet-400" id="m-stat-badges">0/5</div>
+        </div>
+      </div>
+
+      <!-- Missions List -->
+      <div id="missions-list" class="p-4 overflow-y-auto flex-1 flex flex-col gap-3"></div>
+
+      <!-- Footer -->
+      <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+        <button onclick="closeMissions(); confirmReset();" class="text-xs font-bold text-rose-500 hover:text-rose-600 flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+          <i class="fa-solid fa-rotate-right"></i> Đặt lại tiến trình
+        </button>
+        <button onclick="closeMissions()" class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSPORT MODAL -->
+  <div id="passport-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-3xl bg-[#fffdf7] dark:bg-slate-900 rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border-4 border-amber-200 dark:border-amber-600/50">
+      
       <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-4 sm:p-5 text-white flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl">
@@ -451,7 +591,7 @@
           </div>
           <div>
             <h2 class="font-display font-bold text-lg sm:text-xl">Sổ Tay Du Lịch Nha Trang</h2>
-            <p class="text-xs text-amber-50">Bộ sưu tập con dấu & thẻ kỷ niệm Khánh Hòa</p>
+            <p class="text-xs text-amber-50">Bộ sưu tập 10 con dấu & thẻ kỷ niệm Khánh Hòa</p>
           </div>
         </div>
         <button onclick="closePassport()" class="w-9 h-9 rounded-full bg-white/25 hover:bg-white/40 flex items-center justify-center transition">
@@ -459,16 +599,12 @@
         </button>
       </div>
 
-      <!-- Passport Body -->
       <div class="p-4 sm:p-6 overflow-y-auto flex-1">
-        <div id="passport-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
-          <!-- Cards generated by JS -->
-        </div>
+        <div id="passport-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5"></div>
       </div>
 
-      <!-- Passport Footer -->
-      <div class="px-5 py-3 bg-amber-50 border-t border-amber-100 flex items-center justify-between">
-        <span class="text-xs sm:text-sm font-bold text-amber-800" id="passport-summary">Đã thu thập 0/7 con dấu</span>
+      <div class="px-5 py-3 bg-amber-50 dark:bg-slate-800 border-t border-amber-100 dark:border-slate-700 flex items-center justify-between">
+        <span class="text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-300" id="passport-summary">Đã thu thập 0/10 con dấu</span>
         <button onclick="closePassport()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">
           Tiếp tục khám phá
         </button>
@@ -476,25 +612,25 @@
     </div>
   </div>
 
-  <!-- VICTORY CELEBRATION MODAL -->
-  <div id="victory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-    <div class="modal-pop w-full max-w-md bg-white rounded-[2rem] shadow-2xl p-6 text-center border-4 border-amber-300">
+  <!-- VICTORY MODAL -->
+  <div id="victory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-md bg-white dark:bg-slate-900 rounded-[2rem] shadow-2xl p-6 text-center border-4 border-amber-300">
       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center text-4xl text-white shadow-lg mb-4 animate-bounce">
         <i class="fa-solid fa-trophy"></i>
       </div>
-      <h2 class="font-display font-bold text-2xl text-ocean-800 mb-2">Chúc Mừng Nhà Thám Hiểm!</h2>
-      <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-        Bạn đã thu thập đủ <strong>7/7 con dấu du lịch</strong> và hoàn thành trọn vẹn hành trình khám phá thành phố biển Nha Trang xinh đẹp!
+      <h2 class="font-display font-bold text-2xl text-ocean-800 dark:text-sky-300 mb-2">Bậc Thầy Nha Trang!</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+        Chúc mừng bạn đã thu thập đủ <strong>10/10 con dấu du lịch</strong> và mở khóa toàn bộ <strong>5/5 huy hiệu</strong> của thành phố biển Nha Trang xinh đẹp!
       </p>
-      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 mb-5 flex justify-around">
+      <div class="bg-amber-50 dark:bg-slate-800 border border-amber-200 dark:border-amber-600/40 rounded-2xl p-3 mb-5 flex justify-around">
         <div>
-          <div class="text-xs text-slate-500 font-semibold">Tổng XP</div>
-          <div class="text-lg font-extrabold text-amber-600" id="victory-xp">1050</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Tổng XP</div>
+          <div class="text-lg font-extrabold text-amber-600 dark:text-amber-400" id="victory-xp">2000</div>
         </div>
-        <div class="w-px bg-amber-200"></div>
+        <div class="w-px bg-amber-200 dark:bg-slate-700"></div>
         <div>
-          <div class="text-xs text-slate-500 font-semibold">Danh hiệu</div>
-          <div class="text-sm font-extrabold text-sky-700 mt-0.5">Đại Sứ Biển Đảo</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Danh hiệu</div>
+          <div class="text-sm font-extrabold text-sky-700 dark:text-sky-300 mt-0.5">Đại Sứ Biển Đảo</div>
         </div>
       </div>
       <div class="flex gap-2">
@@ -508,16 +644,16 @@
     </div>
   </div>
 
-  <!-- GAME CONFIRM RESET MODAL (No native confirm/alert) -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="modal-pop w-full max-w-sm bg-white rounded-3xl p-5 text-center shadow-2xl border-2 border-slate-100">
-      <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-500 flex items-center justify-center text-2xl mb-3">
+  <!-- CONFIRM RESET MODAL -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="modal-pop w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-5 text-center shadow-2xl border-2 border-slate-100 dark:border-slate-700">
+      <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-500 flex items-center justify-center text-2xl mb-3">
         <i class="fa-solid fa-rotate-right"></i>
       </div>
-      <h3 class="font-display font-bold text-lg text-slate-800 mb-1">Bắt đầu lại hành trình?</h3>
-      <p class="text-xs text-slate-500 mb-4">Tiến trình, điểm XP và các con dấu hiện tại sẽ được làm mới để bạn khám phá lại từ đầu.</p>
+      <h3 class="font-display font-bold text-lg text-slate-800 dark:text-slate-100 mb-1">Bắt đầu lại hành trình?</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Tiến trình, điểm XP, 10 con dấu và 5 huy hiệu hiện tại sẽ được làm mới hoàn toàn.</p>
       <div class="flex gap-2">
-        <button onclick="closeResetModal()" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">Hủy</button>
+        <button onclick="closeResetModal()" class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm transition">Hủy</button>
         <button onclick="resetGame()" class="flex-1 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition">Chơi lại</button>
       </div>
     </div>
@@ -526,7 +662,7 @@
   <!-- JAVASCRIPT LOGIC -->
   <script>
     /* =========================================
-       1. WEB AUDIO API (GENTLE SOUND EFFECTS)
+       1. WEB AUDIO API
        ========================================= */
     let soundEnabled = true;
     let audioCtx = null;
@@ -565,8 +701,10 @@
       setTimeout(() => playTone(190, 'triangle', 0.2, 0.1), 120);
     }
     function playSuccessSound() {
-      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
-      notes.forEach((n, i) => setTimeout(() => playTone(n, 'sine', 0.25, 0.1), i * 85));
+      [523.25, 659.25, 783.99, 1046.50].forEach((n, i) => setTimeout(() => playTone(n, 'sine', 0.25, 0.1), i * 85));
+    }
+    function playBadgeSound() {
+      [587.33, 739.99, 880, 1174.66].forEach((n, i) => setTimeout(() => playTone(n, 'triangle', 0.28, 0.12), i * 95));
     }
     function playVictoryFanfare() {
       const notes = [523.25, 659.25, 783.99, 659.25, 1046.50];
@@ -576,29 +714,28 @@
 
     function toggleSound() {
       soundEnabled = !soundEnabled;
-      const icon = document.getElementById('icon-sound');
-      icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-400';
+      document.getElementById('icon-sound').className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-400';
       if (soundEnabled) playClickSound();
     }
 
     /* =========================================
-       2. LANDMARKS DATA (7 NHA TRANG HIGHLIGHTS)
+       2. 10 LANDMARKS DATA
        ========================================= */
     const LANDMARKS = [
+      // 7 ORIGINAL LANDMARKS
       {
-        id: 'beach',
-        name: 'Bãi Biển & Tháp Trầm Hương',
-        shortName: 'Bãi Biển',
-        tag: 'Trung Tâm Thành Phố',
-        emoji: '🏖️',
-        icon: 'fa-umbrella-beach',
-        color: '#0ea5e9',
-        grad: 'from-sky-500 to-cyan-500',
-        stampTitle: 'TRÁI TIM NHA TRANG',
-        x: 340, y: 295,
-        desc: 'Bãi biển Nha Trang hình lưỡi liềm dài gần 7km nổi tiếng với làn nước trong xanh. Điểm nhấn chính giữa Quảng trường 2/4 là Tháp Trầm Hương hình búp hoa sen rực rỡ hướng ra biển lớn.',
-        fact: 'Tháp Trầm Hương được lấy cảm hứng từ hình ảnh trầm hương – "linh khí" quý giá của vùng đất Khánh Hòa.',
-        type: 'catch_specialties'
+        id: 'honchong',
+        name: 'Danh Thắng Hòn Chồng',
+        shortName: 'Hòn Chồng',
+        tag: 'Bãi Đá Kỳ Thú',
+        emoji: '🪨',
+        color: '#0d9488',
+        grad: 'from-teal-500 to-emerald-600',
+        stampTitle: 'DẤU ẤN HÒN CHỒNG',
+        x: 370, y: 68,
+        desc: 'Quần thể những khối đá lớn chồng lên nhau tự nhiên ngay sát bờ biển, gắn liền với truyền thuyết về dấu bàn tay khổng lồ in hằn trên vách đá.',
+        fact: 'Đây là một trong những nơi ngắm bình minh và toàn cảnh vịnh Nha Trang đẹp bậc nhất.',
+        type: 'stack_stones'
       },
       {
         id: 'ponagar',
@@ -606,75 +743,16 @@
         shortName: 'Tháp Bà',
         tag: 'Di Tích Chăm Pa Cổ',
         emoji: '🛕',
-        icon: 'fa-gopuram',
         color: '#ea580c',
         grad: 'from-orange-500 to-amber-600',
         stampTitle: 'DI SẢN CHĂM PA',
         x: 310, y: 165,
-        desc: 'Quần thể kiến trúc Chăm Pa cổ kính tọa lạc trên đồi Cù Lao bên bờ sông Cái, được xây dựng từ thế kỷ thứ 8 đến thế kỷ 13 để thờ nữ thần Ponagar (Mẹ Xứ Sở).',
+        desc: 'Quần thể kiến trúc Chăm Pa cổ kính tọa lạc trên đồi Cù Lao bên bờ sông Cái, xây dựng từ thế kỷ thứ 8 đến thế kỷ 13.',
         fact: 'Các viên gạch đỏ của tháp xếp khít nhau đến mức gần như không thấy mạch vữa suốt hơn 1000 năm qua!',
         type: 'quiz',
         question: 'Tháp Bà Ponagar được người Chăm xây dựng để thờ vị nữ thần nào?',
-        options: [
-          'Nữ thần Thiên Y A Na (Mẹ Xứ Sở)',
-          'Nữ thần Mặt Trăng',
-          'Nữ thần Biển Cả',
-          'Công chúa Huyền Trân'
-        ],
+        options: ['Nữ thần Thiên Y A Na (Mẹ Xứ Sở)', 'Nữ thần Mặt Trăng', 'Nữ thần Biển Cả', 'Công chúa Huyền Trân'],
         correctIndex: 0
-      },
-      {
-        id: 'honchong',
-        name: 'Danh Thắng Hòn Chồng',
-        shortName: 'Hòn Chồng',
-        tag: 'Bãi Đá Kỳ Thú',
-        emoji: '🪨',
-        icon: 'fa-mountain',
-        color: '#0d9488',
-        grad: 'from-teal-500 to-emerald-600',
-        stampTitle: 'DẤU ẤN HÒN CHỒNG',
-        x: 350, y: 82,
-        desc: 'Một quần thể những khối đá lớn chồng lên nhau một cách tự nhiên ngay sát bờ biển, gắn liền với truyền thuyết về dấu bàn tay khổng lồ in hằn trên vách đá hướng ra vịnh.',
-        fact: 'Đây là một trong những nơi ngắm bình minh và toàn cảnh vịnh Nha Trang đẹp bậc nhất.',
-        type: 'stack_stones'
-      },
-      {
-        id: 'oceanography',
-        name: 'Viện Hải Dương Học',
-        shortName: 'Hải Dương Học',
-        tag: 'Thế Giới Biển Cả',
-        emoji: '🐠',
-        icon: 'fa-fish-fins',
-        color: '#2563eb',
-        grad: 'from-blue-500 to-indigo-600',
-        stampTitle: 'NHÀ HẢI DƯƠNG HỌC',
-        x: 350, y: 475,
-        desc: 'Được thành lập từ năm 1922, đây là viện nghiên cứu biển lâu đời nhất Đông Nam Á, lưu giữ hơn 20.000 mẫu vật sinh vật biển và đường hầm thủy cung kỳ ảo.',
-        fact: 'Nơi đây trưng bày bộ xương cá voi lưng gù khổng lồ dài tới gần 18 mét!',
-        type: 'find_ocean'
-      },
-      {
-        id: 'cathedral',
-        name: 'Nhà Thờ Đá (Nhà Thờ Núi)',
-        shortName: 'Nhà Thờ Đá',
-        tag: 'Kiến Trúc Gothic',
-        emoji: '⛪',
-        icon: 'fa-church',
-        color: '#6366f1',
-        grad: 'from-indigo-500 to-purple-600',
-        stampTitle: 'KIẾN TRÚC GOTHIC',
-        x: 220, y: 355,
-        desc: 'Tọa lạc trên đỉnh đồi Hoàng Lân giữa trung tâm thành phố, Nhà thờ Đá được xây dựng hoàn toàn bằng đá lập thể theo phong cách kiến trúc Gothic châu Âu cổ điển.',
-        fact: 'Điểm cao nhất của tháp chuông là 38m, nơi có những ô cửa kính màu lộng lẫy khi nắng chiếu qua.',
-        type: 'quiz',
-        question: 'Nhà thờ Đá Nha Trang nổi bật với phong cách kiến trúc nào?',
-        options: [
-          'Kiến trúc Chăm Pa',
-          'Kiến trúc Gothic cổ điển',
-          'Kiến trúc Phục Hưng Ý',
-          'Kiến trúc Hiện đại'
-        ],
-        correctIndex: 1
       },
       {
         id: 'chodam',
@@ -682,14 +760,58 @@
         shortName: 'Chợ Đầm',
         tag: 'Thiên Đường Ẩm Thực',
         emoji: '🍜',
-        icon: 'fa-utensils',
         color: '#e11d48',
         grad: 'from-rose-500 to-pink-600',
         stampTitle: 'ẨM THỰC XỨ TRẦM',
         x: 255, y: 260,
-        desc: 'Biểu tượng thương mại có hình dáng đóa hoa sen độc đáo giữa lòng phố biển. Chợ Đầm hội tụ đầy đủ đặc sản Nha Trang từ yến sào, mực rim me đến bún chả cá thơm lừng.',
+        desc: 'Biểu tượng thương mại có hình dáng đóa hoa sen độc đáo giữa lòng phố biển, hội tụ đủ đặc sản Nha Trang từ yến sào, mực rim đến bún chả cá.',
         fact: 'Tới Nha Trang nhớ thưởng thức nem nướng Ninh Hòa, bánh căn hải sản và gỏi cá mai nhé!',
         type: 'food_match'
+      },
+      {
+        id: 'beach',
+        name: 'Bãi Biển Nha Trang',
+        shortName: 'Bãi Biển',
+        tag: 'Trung Tâm Phố Biển',
+        emoji: '🏖️',
+        color: '#0ea5e9',
+        grad: 'from-sky-500 to-cyan-500',
+        stampTitle: 'TRÁI TIM NHA TRANG',
+        x: 370, y: 280,
+        desc: 'Bãi biển hình lưỡi liềm dài gần 7km nổi tiếng với làn nước trong xanh, cát trắng mịn và những hàng dừa rì rào gió biển.',
+        fact: 'Vịnh Nha Trang từng được bình chọn là một trong những vịnh biển đẹp nhất thế giới.',
+        type: 'catch_specialties'
+      },
+      {
+        id: 'cathedral',
+        name: 'Nhà Thờ Đá (Nhà Thờ Núi)',
+        shortName: 'Nhà Thờ Đá',
+        tag: 'Kiến Trúc Gothic',
+        emoji: '⛪',
+        color: '#6366f1',
+        grad: 'from-indigo-500 to-purple-600',
+        stampTitle: 'KIẾN TRÚC GOTHIC',
+        x: 185, y: 375,
+        desc: 'Tọa lạc trên đỉnh đồi Hoàng Lân giữa trung tâm thành phố, Nhà thờ Đá được xây dựng hoàn toàn bằng đá lập thể theo phong cách Gothic.',
+        fact: 'Điểm cao nhất của tháp chuông là 38m, nơi có những ô cửa kính màu lộng lẫy khi nắng chiếu qua.',
+        type: 'quiz',
+        question: 'Nhà thờ Đá Nha Trang nổi bật với phong cách kiến trúc nào?',
+        options: ['Kiến trúc Chăm Pa', 'Kiến trúc Gothic cổ điển', 'Kiến trúc Phục Hưng Ý', 'Kiến trúc Hiện đại'],
+        correctIndex: 1
+      },
+      {
+        id: 'oceanography',
+        name: 'Viện Hải Dương Học',
+        shortName: 'Hải Dương Học',
+        tag: 'Thế Giới Biển Cả',
+        emoji: '🐠',
+        color: '#2563eb',
+        grad: 'from-blue-500 to-indigo-600',
+        stampTitle: 'NHÀ HẢI DƯƠNG HỌC',
+        x: 345, y: 445,
+        desc: 'Thành lập từ năm 1922, là viện nghiên cứu biển lâu đời nhất Đông Nam Á, lưu giữ hơn 20.000 mẫu vật sinh vật biển.',
+        fact: 'Nơi đây trưng bày bộ xương cá voi lưng gù khổng lồ dài tới gần 18 mét!',
+        type: 'find_ocean'
       },
       {
         id: 'hontre',
@@ -697,33 +819,147 @@
         shortName: 'Đảo Hòn Tre',
         tag: 'Cáp Treo Vượt Biển',
         emoji: '🎡',
-        icon: 'fa-cable-car',
         color: '#7c3aed',
         grad: 'from-violet-500 to-fuchsia-600',
         stampTitle: 'VỊNH THIÊN ĐƯỜNG',
         x: 745, y: 350,
-        desc: 'Hòn đảo lớn nhất trong vịnh Nha Trang, nổi tiếng với tuyến cáp treo vượt biển tuyệt đẹp và công viên giải trí VinWonders với bánh xe bầu trời khổng lồ.',
-        fact: 'Đứng trên cáp treo vượt biển, bạn có thể chiêm ngưỡng trọn vẹn làn nước ngọc bích bên dưới!',
+        desc: 'Hòn đảo lớn nhất trong vịnh Nha Trang, nổi tiếng với tuyến cáp treo vượt biển tuyệt đẹp và công viên giải trí VinWonders.',
+        fact: 'Vào ban đêm, cáp treo và bánh xe bầu trời trên đảo rực sáng lung linh giữa vịnh biển!',
         type: 'cable_reflex'
+      },
+      // 3 NEW LANDMARKS
+      {
+        id: 'tramhuong',
+        name: 'Tháp Trầm Hương',
+        shortName: 'Tháp Trầm',
+        tag: 'Biểu Tượng Mới',
+        emoji: '🌸',
+        color: '#ec4899',
+        grad: 'from-pink-500 to-rose-500',
+        stampTitle: 'LINH KHÍ XỨ TRẦM',
+        x: 300, y: 340,
+        desc: 'Tọa lạc tại Quảng trường 2/4, Tháp Trầm Hương có hình dáng búp hoa sen màu hồng cam rực rỡ — biểu tượng kiêu hãnh của thành phố biển Nha Trang.',
+        fact: 'Vào ban đêm, tháp phát sáng lung linh như ngọn hải đăng ấm áp bên bờ biển Trần Phú.',
+        type: 'tram_huong_puzzle',
+        cards: [
+          { q: 'Tháp Trầm Hương nằm ở quảng trường nào?', a: 'Quảng trường 2/4', opts: ['Quảng trường 2/4', 'Quảng trường Ba Đình', 'Quảng trường Lâm Viên'] },
+          { q: 'Hình dáng kiến trúc của tháp lấy cảm hứng từ?', a: 'Búp hoa sen & trầm hương', opts: ['Cánh buồm đỏ', 'Búp hoa sen & trầm hương', 'Ngọn sóng thần'] },
+          { q: 'Tỉnh nào được mệnh danh là "Xứ Trầm Hương"?', a: 'Khánh Hòa', opts: ['Khánh Hòa', 'Phú Yên', 'Bình Thuận'] }
+        ]
+      },
+      {
+        id: 'nemnuong',
+        name: 'Quán Nem Nướng Ninh Hòa',
+        shortName: 'Nem Nướng',
+        tag: 'Đặc Sản Trứ Danh',
+        emoji: '🌯',
+        color: '#f59e0b',
+        grad: 'from-amber-500 to-orange-600',
+        stampTitle: 'VUA CUỐN NEM',
+        x: 145, y: 235,
+        desc: 'Món ăn trứ danh không thể bỏ lỡ khi đến Nha Trang! Vị ngọt béo của thịt nem nướng trên than hồng hòa quyện cùng nước lèo sền sệt đậm đà.',
+        fact: 'Bí quyết ngon nhất của nem nướng Ninh Hòa nằm ở chén nước chấm làm từ nếp, thịt băm và tôm tươi!',
+        type: 'nem_nuong_order'
+      },
+      {
+        id: 'baidai',
+        name: 'Bãi Dài / Dốc Lết',
+        shortName: 'Bãi Dài',
+        tag: 'Sóng Biển Rì Rào',
+        emoji: '⭐',
+        color: '#06b6d4',
+        grad: 'from-cyan-500 to-teal-500',
+        stampTitle: 'TAY NHẶT SAO BIỂN',
+        x: 415, y: 525,
+        desc: 'Thiên đường biển hoang sơ với bãi cát thoai thoải mịn màng và làn nước xanh trong nhìn tận đáy, rất thích hợp để dạo biển và tắm nắng.',
+        fact: 'Nước biển tại Bãi Dài và Dốc Lết rất nông, bạn có thể đi bộ ra xa hàng chục mét mà nước vẫn chỉ ngang thắt lưng!',
+        type: 'baidai_catch_timer'
       }
     ];
 
     /* =========================================
-       3. GAME STATE MANAGEMENT
+       3. 5 MISSIONS & BADGES
        ========================================= */
-    const STORAGE_KEY = 'nha_trang_explorer_save_v1';
+    const MISSIONS = [
+      {
+        id: 'starter',
+        title: 'Khởi Động Hành Trình',
+        desc: 'Hoàn thành 2 địa danh bất kỳ tại Nha Trang.',
+        badgeName: 'Lữ Khách Tập Sự',
+        emoji: '🎒',
+        rewardXp: 100,
+        target: 2,
+        getProgress: (done) => Math.min(2, done.length)
+      },
+      {
+        id: 'foodie',
+        title: 'Thợ Săn Ẩm Thực',
+        desc: 'Hoàn thành Chợ Đầm và Quán Nem Nướng Ninh Hòa.',
+        badgeName: 'Thực Thần Xứ Trầm',
+        emoji: '🥢',
+        rewardXp: 150,
+        target: 2,
+        getProgress: (done) => ['chodam', 'nemnuong'].filter(id => done.includes(id)).length
+      },
+      {
+        id: 'oceanlover',
+        title: 'Yêu Biển Đảo',
+        desc: 'Hoàn thành Bãi Biển, Viện Hải Dương Học & Bãi Dài.',
+        badgeName: 'Vệ Binh Đại Dương',
+        emoji: '🐬',
+        rewardXp: 200,
+        target: 3,
+        getProgress: (done) => ['beach', 'oceanography', 'baidai'].filter(id => done.includes(id)).length
+      },
+      {
+        id: 'culture',
+        title: 'Chuyên Gia Văn Hóa',
+        desc: 'Hoàn thành Tháp Bà Ponagar, Nhà Thờ Đá & Tháp Trầm Hương.',
+        badgeName: 'Sứ Giả Di Sản',
+        emoji: '🏛️',
+        rewardXp: 200,
+        target: 3,
+        getProgress: (done) => ['ponagar', 'cathedral', 'tramhuong'].filter(id => done.includes(id)).length
+      },
+      {
+        id: 'master',
+        title: 'Bậc Thầy Nha Trang',
+        desc: 'Hoàn thành trọn vẹn cả 10 địa danh trên bản đồ.',
+        badgeName: 'Đại Sứ Biển Đảo',
+        emoji: '👑',
+        rewardXp: 350,
+        target: 10,
+        getProgress: (done) => done.length
+      }
+    ];
+
+    /* =========================================
+       4. STATE & THEME MANAGEMENT
+       ========================================= */
+    const STORAGE_KEY = 'nha_trang_explorer_save_v2';
     let gameState = {
-      completed: [], // array of landmark ids
+      completed: [],
+      unlockedBadges: [],
       xp: 0,
-      energy: 100
+      theme: 'day' // 'day' or 'night'
     };
     let currentLandmark = null;
+    let baidaiInterval = null;
 
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) gameState = JSON.parse(saved);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          gameState = {
+            completed: Array.isArray(parsed.completed) ? parsed.completed : [],
+            unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : [],
+            xp: typeof parsed.xp === 'number' ? parsed.xp : 0,
+            theme: parsed.theme === 'night' ? 'night' : 'day'
+          };
+        }
       } catch (e) {}
+      applyTheme(gameState.theme, false);
       updateHUD();
       renderMapLandmarks();
       renderLocationsStrip();
@@ -735,32 +971,113 @@
       } catch (e) {}
     }
 
+    function toggleTheme() {
+      playClickSound();
+      const next = gameState.theme === 'day' ? 'night' : 'day';
+      gameState.theme = next;
+      applyTheme(next, true);
+      saveState();
+      renderMapLandmarks();
+    }
+
+    function applyTheme(theme, animate = true) {
+      const isNight = theme === 'night';
+      document.body.classList.toggle('night-mode', isNight);
+      document.documentElement.classList.toggle('dark', isNight);
+
+      const iconTheme = document.getElementById('icon-theme');
+      iconTheme.className = isNight ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+
+      // Celestial orb
+      const orb = document.getElementById('celestial-orb');
+      const cIcon = document.getElementById('celestial-icon');
+      if (isNight) {
+        orb.className = 'w-14 h-14 rounded-full bg-gradient-to-br from-slate-100 via-yellow-100 to-amber-200 shadow-[0_0_35px_rgba(254,240,138,0.75)] flex items-center justify-center';
+        cIcon.className = 'fa-solid fa-moon text-slate-600/80 text-2xl';
+      } else {
+        orb.className = 'w-14 h-14 rounded-full bg-gradient-to-br from-yellow-200 via-amber-300 to-orange-400 shadow-[0_0_35px_rgba(251,191,36,0.85)] flex items-center justify-center';
+        cIcon.className = 'fa-solid fa-sun text-yellow-50/90 text-2xl';
+      }
+
+      // SVG Gradients
+      document.getElementById('svg-ocean').setAttribute('fill', isNight ? 'url(#seaGradNight)' : 'url(#seaGradDay)');
+      document.getElementById('svg-land').setAttribute('fill', isNight ? 'url(#landGradNight)' : 'url(#landGradDay)');
+      document.getElementById('svg-sand').setAttribute('fill', isNight ? 'url(#sandGradNight)' : 'url(#sandGradDay)');
+      document.getElementById('svg-sand').setAttribute('stroke', isNight ? '#94a3b8' : '#fcd34d');
+      document.getElementById('svg-island-land').setAttribute('fill', isNight ? 'url(#landGradNight)' : 'url(#landGradDay)');
+      document.getElementById('svg-island-sand').setAttribute('fill', isNight ? 'url(#sandGradNight)' : 'url(#sandGradDay)');
+      document.getElementById('svg-island-sand').setAttribute('stroke', isNight ? '#94a3b8' : '#fcd34d');
+      document.getElementById('svg-clouds').setAttribute('opacity', isNight ? '0.2' : '0.85');
+      document.getElementById('night-sky-layer').setAttribute('opacity', isNight ? '1' : '0');
+
+      const cableCar = document.getElementById('svg-cable-car');
+      if (isNight) cableCar.classList.add('night-glow');
+      else cableCar.classList.remove('night-glow');
+    }
+
     function updateHUD() {
       const doneCount = gameState.completed.length;
+      const badgeCount = gameState.unlockedBadges.length;
       document.getElementById('stat-progress').textContent = doneCount;
       document.getElementById('stat-xp').textContent = `${gameState.xp} XP`;
       document.getElementById('stat-stamps').textContent = doneCount;
-      document.getElementById('stat-energy').textContent = `${gameState.energy}%`;
+      document.getElementById('stat-badges').textContent = badgeCount;
 
       const guideText = document.getElementById('guide-text');
       const badgeText = document.getElementById('completed-badge-text');
       if (doneCount === 0) {
         badgeText.textContent = 'Bắt đầu hành trình nào!';
-      } else if (doneCount < 7) {
-        badgeText.textContent = `Còn ${7 - doneCount} địa điểm nữa!`;
-        guideText.innerHTML = `Tuyệt vời! Bạn đã khám phá <strong>${doneCount}/7</strong> địa điểm. Tiếp tục chạm vào bản đồ để săn thêm con dấu nhé!`;
+      } else if (doneCount < 10) {
+        badgeText.textContent = `Còn ${10 - doneCount} địa điểm nữa!`;
+        guideText.innerHTML = `Tuyệt vời! Bạn đã khám phá <strong>${doneCount}/10</strong> địa điểm và mở khóa <strong>${badgeCount}/5</strong> huy hiệu.`;
       } else {
         badgeText.textContent = 'Hoàn thành 100% 🎉';
-        guideText.innerHTML = `Chúc mừng! Bạn đã hoàn thành trọn vẹn <strong>Hành Trình Khám Phá Nha Trang</strong>!`;
+        guideText.innerHTML = `Xuất sắc! Bạn đã trở thành <strong>Bậc Thầy Nha Trang</strong> (10/10 con dấu, 5/5 huy hiệu)!`;
+      }
+    }
+
+    function showToast(title, subtitle, emoji = '🏅') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-anim pointer-events-auto glass-panel rounded-2xl p-3 flex items-center gap-3 border-l-4 border-amber-400 shadow-xl';
+      toast.innerHTML = `
+        <div class="text-2xl shrink-0">${emoji}</div>
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-amber-600 dark:text-amber-400 uppercase tracking-wide">${title}</div>
+          <div class="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">${subtitle}</div>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    function checkMissions() {
+      let newlyUnlocked = false;
+      MISSIONS.forEach(m => {
+        if (!gameState.unlockedBadges.includes(m.id)) {
+          const prog = m.getProgress(gameState.completed);
+          if (prog >= m.target) {
+            gameState.unlockedBadges.push(m.id);
+            gameState.xp += m.rewardXp;
+            newlyUnlocked = true;
+            showToast(`Mở khóa Huy hiệu! (+${m.rewardXp} XP)`, m.badgeName, m.emoji);
+          }
+        }
+      });
+      if (newlyUnlocked) {
+        playBadgeSound();
+        saveState();
+        updateHUD();
       }
     }
 
     /* =========================================
-       4. RENDER MAP PINS & BOTTOM STRIP
+       5. RENDER MAP PINS & BOTTOM STRIP
        ========================================= */
     function renderMapLandmarks() {
       const layer = document.getElementById('landmarks-layer');
       layer.innerHTML = '';
+      const isNight = gameState.theme === 'night';
 
       LANDMARKS.forEach(loc => {
         const isDone = gameState.completed.includes(loc.id);
@@ -769,19 +1086,24 @@
         g.setAttribute('transform', `translate(${loc.x}, ${loc.y})`);
         g.addEventListener('click', () => openLandmark(loc.id));
 
+        // Night glow specifically strong on Thap Tram Huong & Hon Tre
+        if (isNight && (loc.id === 'tramhuong' || loc.id === 'hontre')) {
+          g.classList.add('night-glow');
+        }
+
         // Unvisited pulse ring
         if (!isDone) {
           const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
           pulse.setAttribute('r', '26');
-          pulse.setAttribute('fill', '#fbbf24');
+          pulse.setAttribute('fill', isNight ? '#fde047' : '#fbbf24');
           pulse.setAttribute('class', 'pulse-ring');
           g.appendChild(pulse);
         }
 
-        // Main Pin Circle
+        // Larger touch target & main circle
         const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('r', '23');
-        circle.setAttribute('fill', isDone ? '#10b981' : '#ffffff');
+        circle.setAttribute('r', '22');
+        circle.setAttribute('fill', isDone ? '#10b981' : (isNight ? '#1e293b' : '#ffffff'));
         circle.setAttribute('stroke', isDone ? '#059669' : loc.color);
         circle.setAttribute('stroke-width', '4');
         circle.setAttribute('filter', 'url(#softShadow)');
@@ -791,24 +1113,24 @@
         const textIcon = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         textIcon.setAttribute('text-anchor', 'middle');
         textIcon.setAttribute('dominant-baseline', 'central');
-        textIcon.setAttribute('font-size', '20');
+        textIcon.setAttribute('font-size', '19');
         textIcon.textContent = loc.emoji;
         g.appendChild(textIcon);
 
-        // Checkmark badge if completed
+        // Checkmark badge
         if (isDone) {
           const badge = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          badge.setAttribute('cx', '18');
-          badge.setAttribute('cy', '-18');
-          badge.setAttribute('r', '9');
+          badge.setAttribute('cx', '17');
+          badge.setAttribute('cy', '-17');
+          badge.setAttribute('r', '8.5');
           badge.setAttribute('fill', '#ffffff');
           badge.setAttribute('stroke', '#10b981');
           badge.setAttribute('stroke-width', '2.5');
           g.appendChild(badge);
 
           const check = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-          check.setAttribute('x', '18');
-          check.setAttribute('y', '-17');
+          check.setAttribute('x', '17');
+          check.setAttribute('y', '-16');
           check.setAttribute('text-anchor', 'middle');
           check.setAttribute('dominant-baseline', 'central');
           check.setAttribute('font-size', '10');
@@ -818,24 +1140,24 @@
           g.appendChild(check);
         }
 
-        // Label Pill below pin
-        const pillWidth = Math.max(76, loc.shortName.length * 8.5 + 18);
+        // Label Pill
+        const pillWidth = Math.max(70, loc.shortName.length * 7.8 + 16);
         const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
         rect.setAttribute('x', -pillWidth / 2);
-        rect.setAttribute('y', 27);
+        rect.setAttribute('y', 25);
         rect.setAttribute('width', pillWidth);
-        rect.setAttribute('height', 21);
-        rect.setAttribute('rx', 10);
-        rect.setAttribute('fill', isDone ? '#065f46' : '#0f172a');
-        rect.setAttribute('opacity', '0.88');
+        rect.setAttribute('height', 19);
+        rect.setAttribute('rx', 9.5);
+        rect.setAttribute('fill', isDone ? '#065f46' : (isNight ? '#020617' : '#0f172a'));
+        rect.setAttribute('opacity', '0.9');
         g.appendChild(rect);
 
         const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        label.setAttribute('y', 38);
+        label.setAttribute('y', 35);
         label.setAttribute('text-anchor', 'middle');
         label.setAttribute('dominant-baseline', 'central');
         label.setAttribute('fill', '#ffffff');
-        label.setAttribute('font-size', '11');
+        label.setAttribute('font-size', '10.5');
         label.setAttribute('font-weight', '700');
         label.textContent = loc.shortName;
         g.appendChild(label);
@@ -852,8 +1174,8 @@
           <button onclick="openLandmark('${loc.id}')"
             class="shrink-0 flex items-center gap-2 px-3 py-2 rounded-2xl border-2 text-xs font-bold transition
             ${isDone
-              ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100'
-              : 'bg-white border-sky-200 text-sky-900 hover:border-amber-400 hover:bg-amber-50'}">
+              ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-600 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100'
+              : 'bg-white dark:bg-slate-800 border-sky-200 dark:border-slate-600 text-sky-900 dark:text-sky-100 hover:border-amber-400'}">
             <span class="text-base">${loc.emoji}</span>
             <span>${loc.shortName}</span>
             ${isDone ? '<i class="fa-solid fa-circle-check text-emerald-500"></i>' : '<span class="w-2 h-2 rounded-full bg-amber-400"></span>'}
@@ -863,15 +1185,22 @@
     }
 
     /* =========================================
-       5. MODAL & MINI-GAMES ENGINE
+       6. LANDMARK MODAL & 10 MINI-GAMES
        ========================================= */
+    function clearMiniTimers() {
+      if (baidaiInterval) {
+        clearInterval(baidaiInterval);
+        baidaiInterval = null;
+      }
+    }
+
     function openLandmark(id) {
       playClickSound();
+      clearMiniTimers();
       const loc = LANDMARKS.find(l => l.id === id);
       if (!loc) return;
       currentLandmark = loc;
 
-      // Setup header
       const header = document.getElementById('modal-header');
       header.className = `p-4 sm:p-5 text-white flex items-center justify-between relative overflow-hidden bg-gradient-to-r ${loc.grad}`;
       document.getElementById('modal-icon-box').textContent = loc.emoji;
@@ -879,21 +1208,19 @@
       document.getElementById('modal-title').textContent = loc.name;
       document.getElementById('modal-desc').textContent = loc.desc;
       document.getElementById('modal-fact').textContent = loc.fact;
-
-      const feedback = document.getElementById('modal-feedback');
-      feedback.className = 'hidden';
+      document.getElementById('modal-feedback').className = 'hidden';
 
       const container = document.getElementById('challenge-container');
       const isDone = gameState.completed.includes(loc.id);
 
       if (isDone) {
         container.innerHTML = `
-          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
-            <div class="inline-block stamp-circle text-emerald-600 border-emerald-500 px-4 py-2 rounded-xl font-bold text-sm mb-2">
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-200 dark:border-emerald-700 rounded-2xl p-4 text-center">
+            <div class="inline-block stamp-circle text-emerald-600 dark:text-emerald-400 border-emerald-500 px-4 py-2 rounded-xl font-bold text-sm mb-2">
               ✓ ${loc.stampTitle}
             </div>
-            <p class="text-xs sm:text-sm text-emerald-800 font-semibold">Bạn đã hoàn thành thử thách và thu thập con dấu tại đây!</p>
-            <button onclick="replayChallenge('${loc.id}')" class="mt-3 text-xs font-bold text-emerald-700 underline hover:text-emerald-900">
+            <p class="text-xs sm:text-sm text-emerald-800 dark:text-emerald-200 font-semibold">Bạn đã hoàn thành thử thách và thu thập con dấu tại đây!</p>
+            <button onclick="replayChallenge('${loc.id}')" class="mt-3 text-xs font-bold text-emerald-700 dark:text-emerald-300 underline hover:opacity-80">
               Chơi lại mini-game cho vui
             </button>
           </div>
@@ -908,12 +1235,14 @@
     }
 
     function replayChallenge(id) {
+      clearMiniTimers();
       const loc = LANDMARKS.find(l => l.id === id);
       if (loc) buildChallenge(loc, document.getElementById('challenge-container'));
     }
 
     function closeModal() {
       playClickSound();
+      clearMiniTimers();
       const modal = document.getElementById('landmark-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -923,49 +1252,50 @@
       const el = document.getElementById('modal-feedback');
       el.className = `rounded-2xl p-3 text-sm font-semibold text-center border-2 ${
         isSuccess
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          : 'bg-rose-50 text-rose-700 border-rose-200'
+          ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700'
+          : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-700'
       }`;
       el.innerHTML = message;
       el.classList.remove('hidden');
     }
 
     function completeLandmark(loc) {
+      clearMiniTimers();
       playSuccessSound();
       const isNew = !gameState.completed.includes(loc.id);
       if (isNew) {
         gameState.completed.push(loc.id);
         gameState.xp += 150;
-        gameState.energy = Math.min(100, gameState.energy + 5);
         saveState();
         updateHUD();
         renderMapLandmarks();
         renderLocationsStrip();
+        checkMissions();
       }
 
-      showFeedback(true, `🎉 Xuất sắc! Bạn đã nhận được con dấu <strong>"${loc.stampTitle}"</strong> ${isNew ? '(+150 XP)' : ''}!`);
+      showFeedback(true, `🎉 Xuất sắc! Bạn đã nhận con dấu <strong>"${loc.stampTitle}"</strong> ${isNew ? '(+150 XP)' : ''}!`);
 
       if (gameState.completed.length === LANDMARKS.length && isNew) {
         setTimeout(() => {
           closeModal();
           showVictory();
-        }, 1400);
+        }, 1500);
       }
     }
 
-    /* BUILD DIFFERENT MINI-GAMES */
+    /* BUILD CHALLENGES */
     function buildChallenge(loc, container) {
       // 1. QUIZ (Ponagar & Cathedral)
       if (loc.type === 'quiz') {
         container.innerHTML = `
-          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
-            <div class="text-xs font-bold text-amber-700 uppercase mb-1"><i class="fa-solid fa-circle-question"></i> Câu hỏi nhanh</div>
-            <p class="font-bold text-slate-800 text-sm sm:text-base mb-3">${loc.question}</p>
+          <div class="bg-amber-50/70 dark:bg-slate-800 border border-amber-200 dark:border-slate-700 rounded-2xl p-4">
+            <div class="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase mb-1"><i class="fa-solid fa-circle-question"></i> Câu hỏi nhanh</div>
+            <p class="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base mb-3">${loc.question}</p>
             <div class="grid grid-cols-1 gap-2">
               ${loc.options.map((opt, idx) => `
                 <button onclick="checkQuizAnswer(${idx}, ${loc.correctIndex})"
-                  class="text-left px-3.5 py-2.5 rounded-xl bg-white border-2 border-slate-200 hover:border-sky-400 hover:bg-sky-50 font-semibold text-xs sm:text-sm text-slate-700 transition">
-                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-sky-100 text-sky-700 font-bold text-xs mr-2">${String.fromCharCode(65 + idx)}</span>
+                  class="text-left px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-600 hover:border-sky-400 font-semibold text-xs sm:text-sm text-slate-700 dark:text-slate-200 transition">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-bold text-xs mr-2">${String.fromCharCode(65 + idx)}</span>
                   ${opt}
                 </button>
               `).join('')}
@@ -973,7 +1303,6 @@
           </div>
         `;
       }
-
       // 2. CATCH SPECIALTIES (Beach)
       else if (loc.type === 'catch_specialties') {
         const items = [
@@ -986,24 +1315,23 @@
         ];
         window.beachFound = 0;
         container.innerHTML = `
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+          <div class="bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-sky-700 uppercase"><i class="fa-solid fa-basket-shopping"></i> Thu thập báu vật biển (Chọn 3 món đúng)</span>
-              <span id="beach-count" class="text-xs font-extrabold bg-sky-200 text-sky-800 px-2 py-0.5 rounded-lg">0/3</span>
+              <span class="text-xs font-bold text-sky-700 dark:text-sky-300 uppercase"><i class="fa-solid fa-basket-shopping"></i> Chọn 3 báu vật biển đúng</span>
+              <span id="beach-count" class="text-xs font-extrabold bg-sky-200 dark:bg-sky-900 text-sky-800 dark:text-sky-200 px-2 py-0.5 rounded-lg">0/3</span>
             </div>
             <div class="grid grid-cols-3 gap-2.5">
               ${items.map((it, idx) => `
                 <button id="beach-btn-${idx}" onclick="pickBeachItem(${idx}, ${it.good})"
-                  class="flex flex-col items-center justify-center gap-1 p-3 rounded-2xl bg-white border-2 border-sky-200 hover:border-amber-400 hover:scale-105 transition">
+                  class="flex flex-col items-center justify-center gap-1 p-3 rounded-2xl bg-white dark:bg-slate-900 border-2 border-sky-200 dark:border-slate-600 hover:border-amber-400 transition">
                   <span class="text-2xl">${it.icon}</span>
-                  <span class="text-[11px] font-bold text-slate-700">${it.name}</span>
+                  <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200">${it.name}</span>
                 </button>
               `).join('')}
             </div>
           </div>
         `;
       }
-
       // 3. FIND OCEAN CREATURE (Oceanography)
       else if (loc.type === 'find_ocean') {
         const creatures = [
@@ -1014,15 +1342,14 @@
           { emoji: '🐡', name: 'Cá nóc' },
           { emoji: '🐬', name: 'Cá heo' }
         ];
-        const target = creatures[2]; // Cá voi (famous skeleton!)
         container.innerHTML = `
-          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4">
-            <div class="text-xs font-bold text-indigo-700 uppercase mb-1"><i class="fa-solid fa-magnifying-glass"></i> Thử thách Thủy Cung</div>
-            <p class="text-sm font-bold text-slate-800 mb-3">Hãy chạm vào <strong>${target.name}</strong> — loài có bộ xương khổng lồ dài 18m được trưng bày tại Viện!</p>
+          <div class="bg-indigo-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 rounded-2xl p-4">
+            <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase mb-1"><i class="fa-solid fa-magnifying-glass"></i> Thử thách Thủy Cung</div>
+            <p class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-3">Chạm vào <strong>Cá voi</strong> — loài có bộ xương dài 18m được trưng bày tại Viện!</p>
             <div class="grid grid-cols-3 gap-2.5 bg-gradient-to-b from-cyan-500 to-blue-700 p-3 rounded-2xl">
               ${creatures.map((c, idx) => `
-                <button onclick="pickOceanCreature('${c.name}', '${target.name}')"
-                  class="fish-swim flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/15 hover:bg-white/30 backdrop-blur-sm border border-white/25 transition" style="animation-delay: ${idx * 0.25}s">
+                <button onclick="pickOceanCreature('${c.name}', 'Cá voi')"
+                  class="fish-swim flex flex-col items-center justify-center p-2.5 rounded-xl bg-white/15 hover:bg-white/30 border border-white/25 transition" style="animation-delay: ${idx * 0.25}s">
                   <span class="text-3xl">${c.emoji}</span>
                   <span class="text-[11px] font-semibold text-white mt-1">${c.name}</span>
                 </button>
@@ -1031,24 +1358,22 @@
           </div>
         `;
       }
-
       // 4. STACK STONES (Hon Chong)
       else if (loc.type === 'stack_stones') {
         window.stoneLevel = 0;
         container.innerHTML = `
-          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-center">
-            <div class="text-xs font-bold text-teal-700 uppercase mb-1"><i class="fa-solid fa-layer-group"></i> Thử thách Xếp Đá Hòn Chồng</div>
-            <p class="text-xs sm:text-sm text-slate-700 mb-3">Nhấn nút <strong>"Xếp đá lên"</strong> 4 lần để tạo thành tháp đá kỳ thú hướng ra biển!</p>
-            <div class="h-32 flex flex-col-reverse items-center justify-start bg-gradient-to-t from-amber-100 to-sky-100 rounded-2xl p-2 mb-3 border border-teal-200" id="stone-tower">
-              <div class="w-28 h-6 rounded-xl bg-slate-500 shadow-inner text-[10px] text-white font-bold flex items-center justify-center">Đế đá</div>
+          <div class="bg-teal-50 dark:bg-slate-800 border border-teal-200 dark:border-slate-700 rounded-2xl p-4 text-center">
+            <div class="text-xs font-bold text-teal-700 dark:text-teal-300 uppercase mb-1"><i class="fa-solid fa-layer-group"></i> Xếp Đá Hòn Chồng</div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-3">Nhấn nút <strong>"Xếp đá lên"</strong> 4 lần để hoàn thành tháp đá kỳ thú!</p>
+            <div class="h-32 flex flex-col-reverse items-center justify-start bg-gradient-to-t from-amber-100 to-sky-100 dark:from-slate-900 dark:to-slate-700 rounded-2xl p-2 mb-3 border border-teal-200 dark:border-slate-600" id="stone-tower">
+              <div class="w-28 h-6 rounded-xl bg-slate-500 text-[10px] text-white font-bold flex items-center justify-center">Đế đá</div>
             </div>
-            <button onclick="addStone()" id="btn-add-stone" class="bg-teal-500 hover:bg-teal-600 text-white font-bold text-sm px-5 py-2.5 rounded-2xl btn-tropical" style="box-shadow: 0 5px 0 #0f766e;">
+            <button onclick="addStone()" id="btn-add-stone" class="bg-teal-500 hover:bg-teal-600 text-white font-bold text-sm px-5 py-2.5 rounded-2xl btn-tropical" style="box-shadow: 0 4px 0 #0f766e;">
               🪨 Xếp đá lên (<span id="stone-count">0</span>/4)
             </button>
           </div>
         `;
       }
-
       // 5. FOOD MATCH (Cho Dam)
       else if (loc.type === 'food_match') {
         const foods = [
@@ -1061,15 +1386,15 @@
         ];
         window.foodPicked = 0;
         container.innerHTML = `
-          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
+          <div class="bg-rose-50 dark:bg-slate-800 border border-rose-200 dark:border-slate-700 rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-rose-700 uppercase"><i class="fa-solid fa-utensils"></i> Chọn 3 đặc sản Nha Trang</span>
-              <span id="food-count" class="text-xs font-extrabold bg-rose-200 text-rose-800 px-2 py-0.5 rounded-lg">0/3</span>
+              <span class="text-xs font-bold text-rose-700 dark:text-rose-300 uppercase"><i class="fa-solid fa-utensils"></i> Chọn 3 đặc sản Nha Trang</span>
+              <span id="food-count" class="text-xs font-extrabold bg-rose-200 dark:bg-rose-900 text-rose-800 dark:text-rose-200 px-2 py-0.5 rounded-lg">0/3</span>
             </div>
             <div class="grid grid-cols-2 gap-2">
               ${foods.map(f => `
                 <button id="food-btn-${f.id}" onclick="pickFood(${f.id}, ${f.isSpecial})"
-                  class="px-3 py-2.5 rounded-xl bg-white border-2 border-rose-200 hover:border-rose-400 font-bold text-xs sm:text-sm text-slate-700 transition text-left">
+                  class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border-2 border-rose-200 dark:border-slate-600 hover:border-rose-400 font-bold text-xs sm:text-sm text-slate-700 dark:text-slate-200 transition text-left">
                   ${f.label}
                 </button>
               `).join('')}
@@ -1077,32 +1402,224 @@
           </div>
         `;
       }
-
-      // 6. CABLE CAR REFLEX (Hon Tre)
+      // 6. CABLE CAR (Hon Tre)
       else if (loc.type === 'cable_reflex') {
         window.cablePos = 0;
         container.innerHTML = `
-          <div class="bg-violet-50 border border-violet-200 rounded-2xl p-4 text-center">
-            <div class="text-xs font-bold text-violet-700 uppercase mb-1"><i class="fa-solid fa-cable-car"></i> Cáp Treo Vượt Biển</div>
-            <p class="text-xs sm:text-sm text-slate-700 mb-3">Nhấn <strong>"Đưa cáp treo qua đảo"</strong> để vượt vịnh Nha Trang tới VinWonders!</p>
-            <div class="relative w-full h-16 bg-gradient-to-r from-sky-400 to-cyan-500 rounded-2xl overflow-hidden flex items-center px-3 mb-3 border border-violet-200">
+          <div class="bg-violet-50 dark:bg-slate-800 border border-violet-200 dark:border-slate-700 rounded-2xl p-4 text-center">
+            <div class="text-xs font-bold text-violet-700 dark:text-violet-300 uppercase mb-1"><i class="fa-solid fa-cable-car"></i> Cáp Treo Vượt Biển</div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-3">Nhấn <strong>"Chạy cáp treo"</strong> để vượt vịnh Nha Trang tới VinWonders!</p>
+            <div class="relative w-full h-16 bg-gradient-to-r from-sky-400 to-cyan-500 rounded-2xl overflow-hidden flex items-center px-3 mb-3">
               <div class="w-full h-1 bg-white/80 rounded-full"></div>
               <div id="mini-cable-car" class="absolute left-3 text-2xl transition-all duration-300">🚡</div>
               <div class="absolute right-2 text-2xl">🏝️</div>
             </div>
-            <button onclick="moveCableCar()" class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm px-5 py-2.5 rounded-2xl" style="box-shadow: 0 5px 0 #4c1d95;">
+            <button onclick="moveCableCar()" class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm px-5 py-2.5 rounded-2xl btn-purple">
               Chạy cáp treo (<span id="cable-pct">0</span>%)
+            </button>
+          </div>
+        `;
+      }
+      // 7. NEW: THAP TRAM HUONG (3-card flip/quiz)
+      else if (loc.type === 'tram_huong_puzzle') {
+        window.tramStep = 0;
+        renderTramHuongCard(loc, container);
+      }
+      // 8. NEW: QUAN NEM NUONG NINH HOA (Correct order)
+      else if (loc.type === 'nem_nuong_order') {
+        window.nemStep = 0;
+        const steps = [
+          { step: 1, label: 'Bánh tráng', emoji: '🫓' },
+          { step: 2, label: 'Rau sống', emoji: '🥬' },
+          { step: 3, label: 'Nem nướng', emoji: '🍢' },
+          { step: 4, label: 'Bánh tráng chiên giòn', emoji: '🥠' },
+          { step: 5, label: 'Chấm nước lèo', emoji: '🥣' }
+        ];
+        // Shuffle buttons
+        const shuffled = [...steps].sort(() => Math.random() - 0.5);
+        container.innerHTML = `
+          <div class="bg-amber-50 dark:bg-slate-800 border border-amber-200 dark:border-slate-700 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase"><i class="fa-solid fa-fire-burner"></i> Cuốn nem nướng đúng thứ tự!</span>
+              <span id="nem-count" class="text-xs font-extrabold bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200 px-2 py-0.5 rounded-lg">0/5</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-3">Thứ tự chuẩn: <strong>Bánh tráng → Rau sống → Nem nướng → Bánh tráng chiên giòn → Chấm nước lèo</strong></p>
+            <div id="nem-plate" class="min-h-[44px] bg-white dark:bg-slate-900 border border-dashed border-amber-300 dark:border-slate-600 rounded-xl p-2 mb-3 flex flex-wrap gap-1.5 items-center text-xs font-bold text-amber-700 dark:text-amber-300">
+              <span class="text-slate-400 font-normal">Đĩa cuốn đang trống...</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              ${shuffled.map(s => `
+                <button id="nem-btn-${s.step}" onclick="pickNemStep(${s.step}, '${s.emoji} ${s.label}')"
+                  class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white dark:bg-slate-900 border-2 border-amber-200 dark:border-slate-600 hover:border-orange-400 text-xs font-bold text-slate-700 dark:text-slate-200 transition">
+                  <span class="text-xl">${s.emoji}</span>
+                  <span>${s.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      // 9. NEW: BAI DAI / DOC LET (15-second timed starfish catch & dodge buoys)
+      else if (loc.type === 'baidai_catch_timer') {
+        window.baidaiScore = 0;
+        window.baidaiTime = 15;
+        container.innerHTML = `
+          <div class="bg-cyan-50 dark:bg-slate-800 border border-cyan-200 dark:border-slate-700 rounded-2xl p-4 text-center">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-cyan-700 dark:text-cyan-300 uppercase"><i class="fa-solid fa-stopwatch"></i> Nhặt 5 Sao Biển (Né Phao!)</span>
+              <div class="flex gap-2">
+                <span class="text-xs font-extrabold bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-300 px-2 py-0.5 rounded-lg">⏱ <span id="bd-time">15</span>s</span>
+                <span class="text-xs font-extrabold bg-cyan-200 dark:bg-cyan-900 text-cyan-900 dark:text-cyan-200 px-2 py-0.5 rounded-lg">⭐ <span id="bd-score">0</span>/5</span>
+              </div>
+            </div>
+            <div id="baidai-board" class="grid grid-cols-3 gap-2.5 bg-gradient-to-b from-cyan-400 to-sky-600 p-3 rounded-2xl min-h-[160px]"></div>
+            <button id="bd-start-btn" onclick="startBaiDaiGame()" class="mt-3 bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm px-5 py-2 rounded-2xl btn-tropical">
+              Bắt đầu tính giờ (15s)
             </button>
           </div>
         `;
       }
     }
 
-    /* MINI-GAME HANDLERS */
-    function checkQuizAnswer(selected, correct) {
+    /* THAP TRAM HUONG HANDLER */
+    function renderTramHuongCard(loc, container) {
+      const idx = window.tramStep;
+      const card = loc.cards[idx];
+      container.innerHTML = `
+        <div class="bg-pink-50 dark:bg-slate-800 border border-pink-200 dark:border-slate-700 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-pink-600 dark:text-pink-400 uppercase"><i class="fa-solid fa-puzzle-piece"></i> Lật mảnh ghép ${idx + 1}/3</span>
+            <div class="flex gap-1">
+              ${[0,1,2].map(i => `<span class="w-6 h-2 rounded-full ${i < idx ? 'bg-emerald-500' : (i === idx ? 'bg-pink-500' : 'bg-pink-200 dark:bg-slate-600')}"></span>`).join('')}
+            </div>
+          </div>
+          <p class="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base mb-3">${card.q}</p>
+          <div class="grid grid-cols-1 gap-2">
+            ${card.opts.map(opt => `
+              <button onclick="answerTramCard('${opt}', '${card.a}')"
+                class="text-left px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border-2 border-pink-200 dark:border-slate-600 hover:border-pink-500 font-semibold text-xs sm:text-sm text-slate-700 dark:text-slate-200 transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerTramCard(selected, correct) {
       if (selected === correct) {
-        completeLandmark(currentLandmark);
+        playClickSound();
+        window.tramStep++;
+        if (window.tramStep >= currentLandmark.cards.length) {
+          completeLandmark(currentLandmark);
+        } else {
+          document.getElementById('modal-feedback').className = 'hidden';
+          renderTramHuongCard(currentLandmark, document.getElementById('challenge-container'));
+        }
       } else {
+        playWrongSound();
+        showFeedback(false, 'Chưa chính xác! Thử chọn đáp án khác nhé.');
+      }
+    }
+
+    /* NEM NUONG HANDLER */
+    function pickNemStep(step, label) {
+      const btn = document.getElementById(`nem-btn-${step}`);
+      if (!btn || btn.disabled) return;
+      if (step === window.nemStep + 1) {
+        playClickSound();
+        window.nemStep++;
+        btn.disabled = true;
+        btn.classList.add('bg-emerald-100', 'dark:bg-emerald-950/60', 'border-emerald-400', 'opacity-65');
+        const plate = document.getElementById('nem-plate');
+        if (window.nemStep === 1) plate.innerHTML = '';
+        const chip = document.createElement('span');
+        chip.className = 'px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-[11px] font-bold';
+        chip.textContent = label;
+        plate.appendChild(chip);
+        document.getElementById('nem-count').textContent = `${window.nemStep}/5`;
+        document.getElementById('modal-feedback').className = 'hidden';
+        if (window.nemStep >= 5) {
+          completeLandmark(currentLandmark);
+        }
+      } else {
+        playWrongSound();
+        showFeedback(false, 'Sai thứ tự cuốn nem rồi! Hãy nhìn gợi ý phía trên và chọn bước tiếp theo nhé.');
+      }
+    }
+
+    /* BAI DAI TIMER HANDLER */
+    function startBaiDaiGame() {
+      playClickSound();
+      document.getElementById('bd-start-btn').classList.add('hidden');
+      document.getElementById('modal-feedback').className = 'hidden';
+      window.baidaiScore = 0;
+      window.baidaiTime = 15;
+      document.getElementById('bd-score').textContent = '0';
+      document.getElementById('bd-time').textContent = '15';
+      spawnBaiDaiGrid();
+
+      clearMiniTimers();
+      baidaiInterval = setInterval(() => {
+        window.baidaiTime--;
+        const tEl = document.getElementById('bd-time');
+        if (tEl) tEl.textContent = window.baidaiTime;
+        if (window.baidaiTime <= 0) {
+          clearMiniTimers();
+          if (window.baidaiScore < 5) {
+            playWrongSound();
+            showFeedback(false, 'Hết giờ rồi! Bạn chưa nhặt đủ 5 sao biển, hãy thử lại nhé.');
+            const startBtn = document.getElementById('bd-start-btn');
+            if (startBtn) {
+              startBtn.textContent = 'Chơi lại (15s)';
+              startBtn.classList.remove('hidden');
+            }
+          }
+        } else {
+          spawnBaiDaiGrid();
+        }
+      }, 1100);
+    }
+
+    function spawnBaiDaiGrid() {
+      const board = document.getElementById('baidai-board');
+      if (!board) return;
+      const starIndex = Math.floor(Math.random() * 6);
+      const buoyIndex = (starIndex + 1 + Math.floor(Math.random() * 5)) % 6;
+      board.innerHTML = Array.from({ length: 6 }, (_, i) => {
+        if (i === starIndex) {
+          return `<button onclick="tapBaiDai('star')" class="h-14 rounded-2xl bg-white/30 hover:bg-white/50 text-3xl transition active:scale-90">⭐</button>`;
+        } else if (i === buoyIndex) {
+          return `<button onclick="tapBaiDai('buoy')" class="h-14 rounded-2xl bg-rose-400/40 hover:bg-rose-400/60 text-3xl transition active:scale-90">🛟</button>`;
+        } else {
+          return `<div class="h-14 rounded-2xl bg-white/10 flex items-center justify-center text-white/40 text-lg">〰️</div>`;
+        }
+      }).join('');
+    }
+
+    function tapBaiDai(kind) {
+      if (window.baidaiTime <= 0) return;
+      if (kind === 'star') {
+        playClickSound();
+        window.baidaiScore++;
+        document.getElementById('bd-score').textContent = window.baidaiScore;
+        if (window.baidaiScore >= 5) {
+          completeLandmark(currentLandmark);
+        } else {
+          spawnBaiDaiGrid();
+        }
+      } else {
+        playWrongSound();
+        window.baidaiTime = Math.max(1, window.baidaiTime - 2);
+        document.getElementById('bd-time').textContent = window.baidaiTime;
+        showFeedback(false, 'Ôi đụng trúng phao rồi! Bị trừ 2 giây nhé.');
+      }
+    }
+
+    /* ORIGINAL MINI-GAME HANDLERS */
+    function checkQuizAnswer(selected, correct) {
+      if (selected === correct) completeLandmark(currentLandmark);
+      else {
         playWrongSound();
         showFeedback(false, 'Chưa chính xác rồi! Bạn thử đọc lại thông tin gợi ý phía trên nhé.');
       }
@@ -1114,7 +1631,7 @@
       if (isGood) {
         playClickSound();
         btn.disabled = true;
-        btn.classList.add('bg-emerald-100', 'border-emerald-400', 'opacity-80');
+        btn.classList.add('bg-emerald-100', 'dark:bg-emerald-950/60', 'border-emerald-400', 'opacity-80');
         window.beachFound++;
         document.getElementById('beach-count').textContent = `${window.beachFound}/3`;
         if (window.beachFound >= 3) completeLandmark(currentLandmark);
@@ -1126,11 +1643,10 @@
     }
 
     function pickOceanCreature(name, target) {
-      if (name === target) {
-        completeLandmark(currentLandmark);
-      } else {
+      if (name === target) completeLandmark(currentLandmark);
+      else {
         playWrongSound();
-        showFeedback(false, `Đó là ${name}! Hãy tìm loài <strong>${target}</strong> có bộ xương 18m nhé.`);
+        showFeedback(false, `Đó là ${name}! Hãy tìm loài <strong>${target}</strong> nhé.`);
       }
     }
 
@@ -1142,7 +1658,7 @@
       const widths = ['w-24', 'w-20', 'w-16', 'w-12'];
       const colors = ['bg-slate-400', 'bg-stone-500', 'bg-slate-600', 'bg-amber-500'];
       const stone = document.createElement('div');
-      stone.className = `${widths[window.stoneLevel - 1]} h-5 rounded-xl ${colors[window.stoneLevel - 1]} shadow mb-0.5 transition-all`;
+      stone.className = `${widths[window.stoneLevel - 1]} h-5 rounded-xl ${colors[window.stoneLevel - 1]} shadow mb-0.5`;
       tower.appendChild(stone);
       document.getElementById('stone-count').textContent = window.stoneLevel;
       if (window.stoneLevel >= 4) {
@@ -1157,7 +1673,7 @@
       if (isSpecial) {
         playClickSound();
         btn.disabled = true;
-        btn.classList.add('bg-emerald-100', 'border-emerald-400', 'text-emerald-800');
+        btn.classList.add('bg-emerald-100', 'dark:bg-emerald-950/60', 'border-emerald-400', 'text-emerald-800', 'dark:text-emerald-300');
         window.foodPicked++;
         document.getElementById('food-count').textContent = `${window.foodPicked}/3`;
         if (window.foodPicked >= 3) completeLandmark(currentLandmark);
@@ -1172,17 +1688,69 @@
       if (window.cablePos >= 100) return;
       playClickSound();
       window.cablePos = Math.min(100, window.cablePos + 25);
-      const car = document.getElementById('mini-cable-car');
-      car.style.left = `calc(${window.cablePos * 0.8}% + 12px)`;
+      document.getElementById('mini-cable-car').style.left = `calc(${window.cablePos * 0.8}% + 12px)`;
       document.getElementById('cable-pct').textContent = window.cablePos;
-      if (window.cablePos >= 100) {
-        completeLandmark(currentLandmark);
-      }
+      if (window.cablePos >= 100) completeLandmark(currentLandmark);
     }
 
     /* =========================================
-       6. PASSPORT & RESET
+       7. MISSIONS, PASSPORT & RESET MODALS
        ========================================= */
+    function openMissions() {
+      playClickSound();
+      document.getElementById('m-stat-xp').textContent = gameState.xp;
+      document.getElementById('m-stat-stamps').textContent = `${gameState.completed.length}/10`;
+      document.getElementById('m-stat-badges').textContent = `${gameState.unlockedBadges.length}/5`;
+
+      const list = document.getElementById('missions-list');
+      list.innerHTML = MISSIONS.map(m => {
+        const prog = m.getProgress(gameState.completed);
+        const pct = Math.round((prog / m.target) * 100);
+        const unlocked = gameState.unlockedBadges.includes(m.id);
+        return `
+          <div class="rounded-2xl p-3.5 border-2 transition ${
+            unlocked
+              ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-700'
+              : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+          }">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-2xl ${unlocked ? 'bg-amber-100 dark:bg-amber-900/40' : 'bg-slate-200 dark:bg-slate-700 grayscale'}">
+                  ${m.emoji}
+                </div>
+                <div>
+                  <div class="font-display font-bold text-sm text-slate-800 dark:text-slate-100">${m.title}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">${m.desc}</div>
+                </div>
+              </div>
+              <span class="shrink-0 text-[10px] font-extrabold px-2 py-0.5 rounded-lg ${
+                unlocked ? 'bg-emerald-500 text-white' : 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300'
+              }">
+                ${unlocked ? '✓ ĐÃ MỞ' : `+${m.rewardXp} XP`}
+              </span>
+            </div>
+            <div class="flex items-center gap-2 mt-2">
+              <div class="flex-1 h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500 ${unlocked ? 'bg-emerald-500' : 'bg-violet-500'}" style="width: ${pct}%;"></div>
+              </div>
+              <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 w-10 text-right">${prog}/${m.target}</span>
+            </div>
+            ${unlocked ? `<div class="mt-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">Huy hiệu: ${m.badgeName}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const modal = document.getElementById('missions-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMissions() {
+      const modal = document.getElementById('missions-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function openPassport() {
       playClickSound();
       const grid = document.getElementById('passport-grid');
@@ -1190,26 +1758,26 @@
         const isDone = gameState.completed.includes(loc.id);
         return `
           <div onclick="closePassport(); openLandmark('${loc.id}')"
-            class="cursor-pointer rounded-2xl p-3.5 border-2 transition flex flex-col justify-between min-h-[145px]
+            class="cursor-pointer rounded-2xl p-3.5 border-2 transition flex flex-col justify-between min-h-[140px]
             ${isDone
-              ? 'bg-white border-emerald-300 shadow-md hover:-translate-y-1'
-              : 'bg-slate-50 border-dashed border-slate-300 opacity-75 hover:opacity-100'}">
+              ? 'bg-white dark:bg-slate-800 border-emerald-300 dark:border-emerald-600 shadow-md hover:-translate-y-1'
+              : 'bg-slate-50 dark:bg-slate-800/50 border-dashed border-slate-300 dark:border-slate-600 opacity-75 hover:opacity-100'}">
             <div class="flex items-start justify-between gap-2">
               <span class="text-2xl ${isDone ? '' : 'grayscale'}">${loc.emoji}</span>
               ${isDone
-                ? `<span class="stamp-circle text-[9px] font-extrabold text-emerald-600 border-emerald-500 px-2 py-0.5 rounded-lg">ĐÃ ĐẾN</span>`
-                : `<span class="text-[10px] font-bold text-slate-400 bg-slate-200 px-2 py-0.5 rounded-lg">Chưa mở</span>`
+                ? `<span class="stamp-circle text-[9px] font-extrabold text-emerald-600 dark:text-emerald-400 border-emerald-500 px-2 py-0.5 rounded-lg">ĐÃ ĐẾN</span>`
+                : `<span class="text-[10px] font-bold text-slate-400 bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-lg">Chưa mở</span>`
               }
             </div>
             <div class="mt-2">
-              <h4 class="font-display font-bold text-sm ${isDone ? 'text-ocean-800' : 'text-slate-500'}">${loc.shortName}</h4>
-              <p class="text-[11px] text-slate-500 line-clamp-2 mt-0.5">${isDone ? loc.fact : 'Hãy ghé thăm địa danh này trên bản đồ để mở khóa thẻ kỷ niệm!'}</p>
+              <h4 class="font-display font-bold text-sm ${isDone ? 'text-ocean-800 dark:text-sky-300' : 'text-slate-500'}">${loc.shortName}</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">${isDone ? loc.fact : 'Ghé thăm địa danh này trên bản đồ để mở khóa thẻ kỷ niệm!'}</p>
             </div>
           </div>
         `;
       }).join('');
 
-      document.getElementById('passport-summary').textContent = `Đã thu thập ${gameState.completed.length}/7 con dấu`;
+      document.getElementById('passport-summary').textContent = `Đã thu thập ${gameState.completed.length}/10 con dấu`;
       const modal = document.getElementById('passport-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1235,7 +1803,13 @@
     }
 
     function resetGame() {
-      gameState = { completed: [], xp: 0, energy: 100 };
+      clearMiniTimers();
+      gameState = {
+        completed: [],
+        unlockedBadges: [],
+        xp: 0,
+        theme: gameState.theme // preserve user's day/night preference
+      };
       saveState();
       updateHUD();
       renderMapLandmarks();
@@ -1247,7 +1821,7 @@
     }
 
     /* =========================================
-       7. VICTORY & CONFETTI CELEBRATION
+       8. VICTORY & CONFETTI
        ========================================= */
     function showVictory() {
       playVictoryFanfare();
@@ -1265,7 +1839,7 @@
       canvas.height = window.innerHeight;
 
       const colors = ['#0ea5e9', '#fbbf24', '#f43f5e', '#10b981', '#8b5cf6', '#f97316'];
-      const particles = Array.from({ length: 130 }, () => ({
+      const particles = Array.from({ length: 140 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * -canvas.height * 0.5,
         w: Math.random() * 10 + 5,
@@ -1307,7 +1881,6 @@
       canvas.height = window.innerHeight;
     });
 
-    // Boot game on load
     window.addEventListener('DOMContentLoaded', loadState);
   </script>
 </body>
